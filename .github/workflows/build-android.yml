@@ -7,6 +7,9 @@ on:
       - '.github/workflows/build-android.yml'
 permissions:
   contents: read
+concurrency:
+  group: bona-native-release-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   android:
     runs-on: ubuntu-24.04
@@ -20,11 +23,37 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Build and verify APK
-        run: bash build-native.sh
+      - name: Compile unsigned release APK
+        run: bash build-native.sh build
+      - name: Sign and verify release APK
+        env:
+          BONA_KEYSTORE_BASE64: ${{ secrets.BONA_KEYSTORE_BASE64 }}
+          BONA_KEYSTORE_PASSWORD: ${{ secrets.BONA_KEYSTORE_PASSWORD }}
+        run: bash build-native.sh sign
       - uses: actions/upload-artifact@v4
         with:
-          name: Bona-Native-LAB-0.1
+          name: Bona-Native-LAB-0.2.0
           path: dist/
           if-no-files-found: error
           retention-days: 14
+  draft-release:
+    needs: android
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Bona-Native-LAB-0.2.0
+          path: dist
+      - name: Prepare a draft release for approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view native-v0.2.0 >/dev/null 2>&1; then
+            echo 'Existing release or draft retained; no assets overwritten.'
+          else
+            gh release create native-v0.2.0 dist/* --draft --target "$GITHUB_SHA" --title 'Bona Native LAB 0.2.0' --notes 'Permanent release signing; non-debug build; offline-only manifest; improved health-check display. Folder access and file exports remain disabled. First installation replaces debug-signed 0.1.'
+          fi
