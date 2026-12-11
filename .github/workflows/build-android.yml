@@ -15,11 +15,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - uses: actions/setup-java@v4
+          package-manager-cache: false
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
@@ -30,9 +33,9 @@ jobs:
           BONA_KEYSTORE_BASE64: ${{ secrets.BONA_KEYSTORE_BASE64 }}
           BONA_KEYSTORE_PASSWORD: ${{ secrets.BONA_KEYSTORE_PASSWORD }}
         run: bash build-native.sh sign
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
-          name: Bona-Native-LAB-0.3.0
+          name: Bona-Native-LAB-0.4.0
           path: dist/
           if-no-files-found: error
           retention-days: 14
@@ -43,17 +46,17 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
-          name: Bona-Native-LAB-0.3.0
+          name: Bona-Native-LAB-0.4.0
           path: dist
       - name: Prepare a draft release for approval
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view native-v0.3.0 >/dev/null 2>&1; then
+          if gh release view native-v0.4.0 >/dev/null 2>&1; then
             echo 'Existing release or draft retained; no assets overwritten.'
           else
-            gh release create native-v0.3.0 dist/* --draft --target "$GITHUB_SHA" --title 'Bona Native LAB 0.3.0' --notes 'Read-only native album folders, remembered source access, optional subfolders, automatic artwork discovery, and attempted Android system-bar inset correction. All exports remain disabled. Install as an update over signed 0.2; no new signing key.'
+            gh release create native-v0.4.0 dist/* --draft --target "$GITHUB_SHA" --title 'Bona Native LAB 0.4.0' --notes 'Native direct export to separate local folders, independent destination permission, SHA-256 copy verification, metadata and artwork on new copies, no original writes. ZIP and CSV disabled. Install as an update over signed 0.3; no new signing key.'
           fi
