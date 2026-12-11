@@ -32,7 +32,7 @@ jobs:
         run: bash build-native.sh sign
       - uses: actions/upload-artifact@v4
         with:
-          name: Bona-Native-LAB-0.2.0
+          name: Bona-Native-LAB-0.3.0
           path: dist/
           if-no-files-found: error
           retention-days: 14
@@ -45,15 +45,15 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: Bona-Native-LAB-0.2.0
+          name: Bona-Native-LAB-0.3.0
           path: dist
       - name: Prepare a draft release for approval
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view native-v0.2.0 >/dev/null 2>&1; then
+          if gh release view native-v0.3.0 >/dev/null 2>&1; then
             echo 'Existing release or draft retained; no assets overwritten.'
           else
-            gh release create native-v0.2.0 dist/* --draft --target "$GITHUB_SHA" --title 'Bona Native LAB 0.2.0' --notes 'Permanent release signing; non-debug build; offline-only manifest; improved health-check display. Folder access and file exports remain disabled. First installation replaces debug-signed 0.1.'
+            gh release create native-v0.3.0 dist/* --draft --target "$GITHUB_SHA" --title 'Bona Native LAB 0.3.0' --notes 'Read-only native album folders, remembered source access, optional subfolders, automatic artwork discovery, and attempted Android system-bar inset correction. All exports remain disabled. Install as an update over signed 0.2; no new signing key.'
           fi
