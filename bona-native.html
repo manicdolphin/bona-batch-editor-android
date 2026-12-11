@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10172b">
-<meta name="color-scheme" content="dark"><title>Bona Batch Music Editor · Native LAB 0.2</title>
+<meta name="color-scheme" content="dark"><title>Bona Batch Music Editor · Native LAB 0.3</title>
 <style>
 :root{--bg:#0d1220;--card:#172133;--card2:#111b2a;--line:#32425a;--fg:#f0f4fb;--sub:#aabacd;--mint:#84d9c1;--lav:#bcaafa;--yellow:#efd396;--red:#f1a2a7;--blue:#a9cefc}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#273454,transparent 38%),var(--bg);color:var(--fg);font:15px/1.46 system-ui,-apple-system,'Segoe UI',sans-serif}
@@ -31,32 +31,32 @@ main{max-width:1160px;padding:22px 17px 60px;margin:auto}header{display:flex;gap
 @media(max-width:780px){.auto-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recordhead{flex-wrap:wrap}.order-controls{width:100%;justify-content:flex-end}}
 @media(max-width:450px){.auto-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Native LAB 0.2 read-only workshop trial */
+/* Native LAB 0.3 read-only workshop trial */
 #healthRows th:nth-child(2),#healthRows td:nth-child(2){white-space:nowrap;overflow-wrap:normal;min-width:76px}
 #healthRows td:nth-child(2){font-weight:750}
-#folderBtn,#classicFolderBtn,#zipBtn,#csvBtn,#healthCsvBtn,#numberDiagnosticsCSV,#saveProjectBtn,#folderExportPanel,#suggestZipBtn{display:none!important}
+#classicFolderBtn,#zipBtn,#csvBtn,#healthCsvBtn,#numberDiagnosticsCSV,#saveProjectBtn,#folderExportPanel,#suggestZipBtn{display:none!important}
 </style>
 
 <!-- Bona brand assets: only branding links have been added -->
 </head>
 <body><main>
 <header><div class="logo" aria-hidden="true">♫</div><div><div class="eyebrow">Really Useful App Department</div><h1>Bona Batch Music Editor</h1></div></header>
-<p class="subtitle"><span class="tag">NATIVE LAB 0.2 · METADATA HEALTH</span> &nbsp;A safer album workshop: project recovery, duration scanning and artwork. Your music files stay on your device, and originals are never modified.</p>
-<div class="notice warn"><b>Signed Android release trial · Native LAB 0.2.</b> This is the bundled, offline V0.6.2 workshop. Try the sample album, individual audio-file selection, metadata health checks and saved protocols. Folder selection and all file exports are deliberately disabled until native storage is implemented. Use the existing browser edition for real export work. Original audio is never modified.</div>
+<p class="subtitle"><span class="tag">NATIVE LAB 0.3 · METADATA HEALTH</span> &nbsp;A safer album workshop: project recovery, duration scanning and artwork. Your music files stay on your device, and originals are never modified.</p>
+<div class="notice warn"><b>Signed Android release trial · Native LAB 0.3.</b> This is the bundled, offline V0.6.2 workshop. Choose a native Android album folder or individual files. Folder access is read-only, with optional subfolder scanning and remembered source access. All file exports remain deliberately disabled. Use the existing browser edition for real export work. Original audio is never modified.</div>
 <section class="panel" aria-labelledby="rescueHeading">
 <h2 id="rescueHeading">0. Project rescue 🛟</h2>
 <p><b>Local app recovery trial.</b> Saved protocols and autosave use separate application storage. You can try importing an existing project JSON. File backup export is not enabled in this build; use test projects only.</p>
-<div class="toolbar"><button id="saveProjectBtn" class="btn mint" type="button">↓ Save project backup</button><button id="openProjectBtn" class="btn" type="button">↥ Restore project file</button><button id="restoreAutosaveBtn" class="btn" type="button" disabled>↶ Recover browser autosave</button><button id="forgetAutosaveBtn" class="btn small" type="button">Forget browser autosave</button></div>
+<div class="toolbar"><button id="saveProjectBtn" class="btn mint" type="button">↓ Save project backup</button><button id="openProjectBtn" class="btn" type="button">↥ Restore project file</button><button id="restoreAutosaveBtn" class="btn" type="button" disabled>↶ Recover app autosave</button><button id="forgetAutosaveBtn" class="btn small" type="button">Forget app autosave</button></div>
 <input id="projectInput" class="file-loader" type="file" accept=".json,application/json">
-<div class="status" id="rescueStatus" role="status">Project backup works even when browser autosave does not. Audio files are never included in backups.</div>
-<div class="hint">Browser autosave is best-effort, especially with Android's local <code>content://</code> tabs. A downloaded project file is the dependable backup. Re-select your MP3s before exporting restored work. Artwork must also be reselected and approved.</div>
+<div class="status" id="rescueStatus" role="status">App autosave stores edits, not audio files.</div>
+<div class="hint">App autosave stores editing decisions only, not audio. Project backup export is disabled in this trial. Re-select your MP3s before exporting restored work. Artwork must also be reselected and approved.</div>
 </section>
 <section class="panel" aria-labelledby="loadHeading">
-<h2 id="loadHeading">1. Bring in the music</h2><p>Select individual audio files (picker support is under test), or try the sample album. Files are read locally inside the app, never uploaded.</p>
-<div class="toolbar"><button id="folderBtn" class="btn primary" type="button">📁 Choose album folder</button><button id="classicFolderBtn" class="btn small hide" type="button">Use classic folder picker</button><button id="filesBtn" class="btn" type="button">♫ Choose audio files</button><button id="demoBtn" class="btn" type="button">◎ Try sample album</button><button id="emptyBtn" class="btn" type="button">Clear workspace</button></div>
+<h2 id="loadHeading">1. Bring in the music</h2><p>Choose an album folder, select individual audio files, or try the sample album. Files are read locally inside the app, never uploaded.</p>
+<div class="toolbar"><button id="folderBtn" class="btn primary" type="button">📁 Choose album folder</button><button id="reopenFolderBtn" class="btn" type="button" disabled>↻ Reopen last source</button><button id="classicFolderBtn" class="btn small hide" type="button">Use classic folder picker</button><button id="filesBtn" class="btn" type="button">♫ Choose audio files</button><button id="demoBtn" class="btn" type="button">◎ Try sample album</button><button id="emptyBtn" class="btn" type="button">Clear workspace</button></div>
 <input id="folderInput" class="file-loader" type="file" webkitdirectory multiple><input id="filesInput" class="file-loader" type="file" accept=".mp3,.m4a,.aac,.flac,.ogg,.wav,.aiff,.wma,audio/*" multiple><input id="coverFileInput" class="file-loader" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple>
-<p class="hint">Native LAB 0.2 uses the individual file picker only. Native folder access is planned for a later build. Filename parsing, mix extraction and metadata diagnostics remain available.</p>
-<div class="actions-inline" style="margin:12px 0 5px"><label class="inline" style="margin:0"><input type="checkbox" id="autoExtract" checked> Extract likely mix/version suffixes from titles when importing</label></div>
+<p class="hint">Folder import reads supported audio and JPEG/PNG artwork only. The app remembers granted source access until you forget it. This trial has a 1,000-file and 200-directory limit per selection; select a smaller folder if needed.</p>
+<div class="toolbar"><label class="inline"><input id="includeSubfolders" type="checkbox"> Include subfolders (e.g. multi-disc albums)</label><button id="forgetFolderBtn" class="btn small" type="button">Forget saved folders</button></div><div class="status" id="nativeFolderStatus" role="status">Checking native folder access…</div><div class="actions-inline" style="margin:12px 0 5px"><label class="inline" style="margin:0"><input type="checkbox" id="autoExtract" checked> Extract likely mix/version suffixes from titles when importing</label></div>
 <p class="hint">Examples: <code>Hello (Fresh New Mix)</code> → title <code>Hello</code>, version <code>Fresh New Mix</code>. Titles such as <code>Sweet Dreams (Are Made of This)</code> are left alone. You can restore an extracted title at any time.</p>
 <div class="kpis"><div class="kpi"><b id="kFiles">0</b><span>TRACKS LOADED</span></div><div class="kpi"><b id="kSelected">0</b><span>SELECTED</span></div><div class="kpi"><b id="kTagged">0</b><span>MP3 TAGS FOUND</span></div><div class="kpi"><b id="kConflicts">0</b><span>NAME WARNINGS</span></div></div>
 <div id="loadStatus" role="status" class="status">The empty cutting room awaits its first record.</div>
@@ -94,7 +94,7 @@ main{max-width:1160px;padding:22px 17px 60px;margin:auto}header{display:flex;gap
 </details>
 </section>
 <section class="panel" aria-labelledby="presetHeading">
-<h2 id="presetHeading">3. Filename protocols</h2><p>Use a standard layout or save your own named pattern. Presets are stored in this browser, separate from the live catalogue.</p>
+<h2 id="presetHeading">3. Filename protocols</h2><p>Use a standard layout or save your own named pattern. Presets are stored in this app, separate from the live catalogue.</p>
 <div class="grid three"><div class="field"><label for="preset">Saved protocol</label><select id="preset"></select></div><div class="field"><label for="pattern">Pattern</label><input id="pattern" spellcheck="false" value="{artist} – {title} ({version}) [{year}]" aria-describedby="tokenHelp"></div><div class="field"><label for="presetName">Name this pattern</label><input id="presetName" placeholder="My 12-inch protocol"></div></div>
 <p class="hint" id="tokenHelp">Use <code>{artist}</code> <code>{title}</code> <code>{version}</code> <code>{album}</code> <code>{year}</code> <code>{track}</code> <code>{disc}</code> <code>{albumartist}</code>. The extension stays original; missing optional fields disappear.</p>
 <div class="toolbar"><button id="savePreset" class="btn" type="button">＋ Save named protocol</button><button id="deletePreset" class="btn" type="button">Remove selected custom preset</button></div>
@@ -112,11 +112,11 @@ main{max-width:1160px;padding:22px 17px 60px;margin:auto}header{display:flex;gap
 <p>Measure how long each <b>selected audio track</b> lasts, without playing it through. This scans the audio files, not just their ID3 tags. Manually entered durations remain untouched unless you explicitly choose otherwise.</p>
 <div class="toolbar"><button id="scanDurationBtn" type="button" class="btn mint" disabled>⏱ Scan missing durations</button><label class="inline"><input type="checkbox" id="rescanDurations"> Replace existing durations (review carefully)</label></div>
 <div class="status" id="durationStatus" role="status">No scan performed. Tested formats include MP3 CBR, MP3 VBR, FLAC, M4A and AAC; unrecognised files are reported instead of guessed.</div>
-<p class="hint">Results show the reading method where possible. Some browsers cannot decode every codec, so a file may need manual timing. Durations are rounded to the nearest second in MM:SS. Originals remain untouched.</p>
+<p class="hint">Results show the reading method where possible. Not every codec can be decoded, so a file may need manual timing. Durations are rounded to the nearest second in MM:SS. Originals remain untouched.</p>
 </section>
 <section class="panel" aria-labelledby="coverHeading">
 <h2 id="coverHeading">6. Album cover studio</h2>
-<p>Folder artwork is detected automatically. Choose a cover for the <b>selected MP3 tracks</b>, or leave their existing artwork exactly as it is. Originals are always untouched.</p>
+<p>JPEG and PNG artwork in selected folders is detected automatically (within memory limits). Choose a cover for the <b>selected MP3 tracks</b>, or leave their existing artwork exactly as it is. Originals are always untouched.</p>
 <div class="artwork-layout">
 <div>
  <div class="field"><label for="coverSelect">Images found or added</label><select id="coverSelect" disabled><option>No artwork loaded</option></select></div>
@@ -131,7 +131,7 @@ main{max-width:1160px;padding:22px 17px 60px;margin:auto}header{display:flex;gap
 <div class="notice">When you choose a cover, V0.5 replaces the <b>front-cover image</b> in selected MP3 copies, while preserving other supported picture types. Other audio formats remain rename-only. The image is not added as a separate track or ZIP entry. Unknown or unsafe metadata structures still stop export safely.</div>
 </section>
 <section class="panel" aria-labelledby="outputHeading">
-<h2 id="outputHeading">7. Safe output</h2><p>Native LAB 0.2: preview output names and check metadata here. All file exports are disabled in this installation trial. The browser edition remains available for exporting copies.</p>
+<h2 id="outputHeading">7. Safe output</h2><p>Native LAB 0.3: preview output names and check metadata here. All file exports are disabled in this installation trial. The browser edition remains available for exporting copies.</p>
 <details class="extras" id="healthPanel" open><summary>🩺 Metadata health check · V0.6.2 LAB</summary>
 <p class="hint">Every tagged export checks all selected MP3s before creating output. Known legacy frames are converted on copies only; conflicting legacy year/genre values are archived in custom tags. Unknown or ambiguous structures remain blocked. This checks metadata, not audio playback.</p>
 <label class="inline"><input type="checkbox" id="optimiseExistingLarge"> Allow optimisation of oversized existing front covers (JPEG, max 1000 px, target 350 KiB)</label><p class="hint">Off by default. This may reduce image resolution and flatten transparency on exported copies only. You can also approve a replacement cover in Section 6. Other picture types are not automatically compressed.</p>
@@ -157,9 +157,9 @@ main{max-width:1160px;padding:22px 17px 60px;margin:auto}header{display:flex;gap
 <div class="hint">Requires a compatible browser, normally Chrome 132+ over HTTPS. On Android, select a writable destination such as Downloads or Music, then approve its permission request. If denied or unavailable, use ZIP export instead. Originals stay untouched.</div>
 </details>
 <div class="notice"><b>V0.6:</b> The ZIP contains renamed copies. For standard MP3s, ticked ID3 writing also updates track artist, album artist, title, album, year, track, disc, duration, plus Bona mix and notes. Existing artwork is retained unless you explicitly approve a new cover in section 6; selected JPEG/PNG artwork can then replace front-cover images in exported MP3 copies. Non-MP3 formats are renamed only. <b>Review the exported files before replacing originals.</b> Album Artist is saved as the standard MP3 TPE2 tag; the catalogue CSV retains the current 16-column format and does not yet include Album Artist. Direct Google Sheets import is not yet included. Large collections can now be exported in numbered ZIP parts, without discarding any selected tracks.</div>
-<div id="outStatus" class="status" role="status">File exports disabled in Native LAB 0.2.</div>
+<div id="outStatus" class="status" role="status">File exports disabled in Native LAB 0.3.</div>
 </section>
-<div class="footer">Bona Engineering · Native LAB 0.2 · Offline Android installation trial · No file exports enabled</div>
+<div class="footer">Bona Engineering · Native LAB 0.3 · Read-only Android folder trial · No file exports enabled</div>
 </main>
 <script>
 (()=>{'use strict';
@@ -402,7 +402,7 @@ function extractSelected(force){
  refreshAll();msg('loadStatus',n?`Separated ${n} bracketed version${n===1?'':'s'} from selected titles. Check each result before exporting.`:'No matching trailing bracket suffixes found. Existing versions were not changed.');
 }
 function expandAll(open){items.forEach(x=>x.expanded=open);refreshAll()}
-function syncWarnings(){const seen=new Map();for(const x of items){x.problem='';if(!x.selected)continue;const n=displayName(x).toLocaleLowerCase();if(seen.has(n)){x.problem='Duplicate output filename';seen.get(n).problem='Duplicate output filename'}else seen.set(n,x);if(!x.virtual && x.file.size>200*1024*1024)x.problem='Large file: ZIP may exhaust browser memory';}return items.filter(x=>x.selected&&x.problem).length}
+function syncWarnings(){const seen=new Map();for(const x of items){x.problem='';if(!x.selected)continue;const n=displayName(x).toLocaleLowerCase();if(seen.has(n)){x.problem='Duplicate output filename';seen.get(n).problem='Duplicate output filename'}else seen.set(n,x);if(!x.virtual && x.file.size>200*1024*1024)x.problem='Large file: check size before future exports';}return items.filter(x=>x.selected&&x.problem).length}
 function refreshAll(){syncAutoNumberMode();if(!zipExportBusy)resetZipProgress();syncWarnings();autoZipName();$('kFiles').textContent=items.length;$('kSelected').textContent=items.filter(x=>x.selected).length;$('kTagged').textContent=items.filter(x=>x.tags).length;$('kConflicts').textContent=items.filter(x=>x.selected&&x.problem).length;const has=items.some(x=>x.selected),collision=items.some(x=>x.selected&&x.problem.includes('Duplicate'));$('zipBtn').disabled=!has||collision||items.some(x=>x.selected&&x.virtual);$('folderExportBtn').disabled=!has||collision||items.some(x=>x.selected&&(x.virtual||!x.file))||!supportsFolderExport()||folderExportBusy;$('csvBtn').disabled=!has;$('expandAll').disabled=!items.length;$('collapseAll').disabled=!items.length;$('extractLikely').disabled=!has;$('extractAllSuffixes').disabled=!has;$('suggestPlainVersions').disabled=!has;$('inspectTitleNumbers').disabled=!has;$('matchArtistsBtn').disabled=!has;$('clearAlbumBtn').disabled=!has;$('applyNotesBtn').disabled=!has;$('clearNotesBtn').disabled=!has;$('commonTagsBtn').disabled=!has||!items.some(x=>x.selected&&x.file&&/\.mp3$/i.test(x.original));$('selectAll').checked=items.length>0&&items.every(x=>x.selected);$('selectAll').indeterminate=items.some(x=>x.selected)&&items.some(x=>!x.selected);$('scanDurationBtn').disabled=!has||scanBusy;$('autoPreviewBtn').disabled=!has||zipExportBusy||folderExportBusy;$('autoUndoBtn').disabled=!assemblyUndoStack.length||zipExportBusy||folderExportBusy;render();renderNumberDiagnostics();queueAutosave();}
 function render(){const root=$('records');root.replaceChildren();if(!items.length){const p=document.createElement('p');p.textContent='No tracks loaded yet. Choose a folder or try the sample album.';root.append(p);return}
  for(const x of items){const card=document.createElement('article');card.className='record'+(x.selected?' selected':'')+(x.problem?' warn':'');card.dataset.itemId=String(x.id);const head=document.createElement('div');head.className='recordhead';const ck=document.createElement('input');ck.type='checkbox';ck.checked=x.selected;ck.setAttribute('aria-label','Include '+x.original);ck.addEventListener('change',()=>{x.selected=ck.checked;invalidateAutoPlan();refreshAll()});head.append(ck);
@@ -502,6 +502,7 @@ async function addFiles(list,sourcePaths){
  if(!filtered.length){msg('loadStatus',imagesAdded?'Found '+imagesAdded+' cover image(s), but no supported audio files. Add MP3s to continue.':'No supported audio files selected. Try MP3, FLAC, M4A, WAV or OGG.','warn');return}
  msg('loadStatus','Reading '+filtered.length+' audio file(s)…');let failures=0,extracted=0,reconnected=0,changed=0;
  for(const file of filtered){
+  if(folderImportBusy&&file.nativeId){msg('loadStatus',`Reading metadata ${filtered.indexOf(file)+1}/${filtered.length}: ${short(file.name)}…`);await new Promise(r=>setTimeout(r,0));}
   const original=sourcePath(file,sourcePaths);
   const waiting=items.filter(x=>x.needsReattach&&x.file===null);
   const exact=waiting.find(x=>x.original===original&&x.sourceSize===file.size&&(!x.sourceModified||x.sourceModified===file.lastModified))
@@ -510,7 +511,7 @@ async function addFiles(list,sourcePaths){
   if(exact){exact.file=file;exact.virtual=false;exact.needsReattach=false;exact.sourceSize=file.size;exact.sourceModified=file.lastModified;reconnected++;continue}
   if(waiting.some(x=>x.original===original||x.original.split('/').pop()===file.name))changed++;
   const sameActive=items.find(x=>!x.needsReattach&&x.file&&x.original===original);
-  if(sameActive){if(sameActive.sourceSize===file.size&&sameActive.sourceModified===file.lastModified){sameActive.file=file;reconnected++;continue}else{changed++;continue}}
+  if(sameActive){if(sameActive.file.nativeId&&file.nativeId&&sameActive.file.nativeId!==file.nativeId){changed++;continue}if(sameActive.sourceSize===file.size&&sameActive.sourceModified===file.lastModified){sameActive.file=file;reconnected++;continue}else{changed++;continue}}
   const ext=/\.[^.]+$/.exec(file.name)?.[0].toLowerCase()||'.mp3';const sourceBase=file.name.slice(0,-ext.length);
   let tag={};try{tag=await getId3(file)}catch(e){failures++}
   const x={id:++seq,file,original,sourceBase,ext,virtual:false,selected:true,tags:!!Object.keys(tag).length,artist:'',albumArtist:'',title:fallbackTitle(file.name),album:'',version:'',year:'',track:'',disc:'',duration:'',notes:'',commentAction:'keep',expanded:false,extracted:false,sourceSize:file.size,sourceModified:file.lastModified,...tag};
@@ -685,9 +686,9 @@ function numbering(){if(!assemblyAllowed())return;const n=currentSelected().leng
 function readPresets(){try{const raw=JSON.parse(localStorage.getItem(presetKey)||'[]');presets=Array.isArray(raw)?raw.filter(x=>x&&typeof x.name==='string'&&typeof x.pattern==='string').slice(0,100):[]}catch(_){presets=[]}makePresetList()}
 function makePresetList(){const box=$('preset');box.replaceChildren();[...standards,...presets].forEach((p,i)=>{const op=document.createElement('option');op.value=String(i);op.textContent=(i<standards.length?'Default: ':'Saved: ')+p.name;box.append(op)});box.value='0';$('pattern').value=standards[0].pattern}
 function usePreset(){const idx=Number($('preset').value);const p=[...standards,...presets][idx];if(p)$('pattern').value=p.pattern;refreshAll()}
-function savePreset(){const name=$('presetName').value.trim(),pattern=$('pattern').value.trim();if(!name||!pattern)return msg('loadStatus','Enter a name and a filename pattern to save a preset.','warn');if(!pattern.includes('{title}')&&!pattern.includes('{artist}'))return msg('loadStatus','Include at least {title} or {artist} in the pattern.','warn');const already=presets.findIndex(p=>p.name.toLowerCase()===name.toLowerCase());if(already>=0)presets[already]={name,pattern};else presets.push({name,pattern});try{localStorage.setItem(presetKey,JSON.stringify(presets))}catch(_){return msg('loadStatus','This browser cannot persist presets. The pattern works for this session, but will not be remembered.','warn')}makePresetList();$('preset').value=String(standards.length+(already>=0?already:presets.length-1));$('pattern').value=pattern;msg('loadStatus','Saved custom protocol “'+name+'” in this browser.');refreshAll()}
+function savePreset(){const name=$('presetName').value.trim(),pattern=$('pattern').value.trim();if(!name||!pattern)return msg('loadStatus','Enter a name and a filename pattern to save a preset.','warn');if(!pattern.includes('{title}')&&!pattern.includes('{artist}'))return msg('loadStatus','Include at least {title} or {artist} in the pattern.','warn');const already=presets.findIndex(p=>p.name.toLowerCase()===name.toLowerCase());if(already>=0)presets[already]={name,pattern};else presets.push({name,pattern});try{localStorage.setItem(presetKey,JSON.stringify(presets))}catch(_){return msg('loadStatus','This app cannot persist presets. The pattern works for this session, but will not be remembered.','warn')}makePresetList();$('preset').value=String(standards.length+(already>=0?already:presets.length-1));$('pattern').value=pattern;msg('loadStatus','Saved custom protocol “'+name+'” in this app.');refreshAll()}
 function deletePreset(){const n=Number($('preset').value)-standards.length;if(n<0)return msg('loadStatus','Default protocols cannot be deleted.','warn');const p=presets[n];if(!p||!confirm('Delete saved protocol “'+p.name+'”?'))return;presets.splice(n,1);try{localStorage.setItem(presetKey,JSON.stringify(presets))}catch(_){}makePresetList();refreshAll();msg('loadStatus','Removed the custom protocol.');}
-function download(blob,name){throw Error("Native LAB 0.2: file downloads are not enabled.");}
+function download(blob,name){throw Error("Native LAB 0.3: file downloads are not enabled.");}
 function csvEscape(s){const str=String(s??'');return /[",\r\n]/.test(str)?'"'+str.replace(/"/g,'""')+'"':str}
 function exportCSV(){const chosen=currentSelected();if(!chosen.length)return;const lines=[cols.map(csvEscape).join(',')];for(const x of chosen){const tr=optionalNumber(x.track),di=optionalNumber(x.disc);const data=['','',x.artist,x.title,x.version,x.year,'Albums',x.ext.slice(1),x.album,x.duration,x.notes,displayName(x),'custom',tr?tr.padStart(2,'0'):'',di?di.padStart(2,'0'):'',$('pattern').value];lines.push(data.map(csvEscape).join(','))}download(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),'Bona_Batch_Catalogue_Manifest.csv');msg('outStatus','Exported metadata CSV for '+chosen.length+' track(s). It is NOT automatically imported into Google Sheets. Entry IDs and dates intentionally remain blank.');}
 // === MP3 ID3 writer. Intentionally offline and non-destructive. ===
@@ -969,40 +970,76 @@ function zipPartName(base,index,total){
 // The user grants read/write access by a direct click. Every batch gets its own NEW subfolder.
 // This is intentionally independent of the proven ZIP engine, which remains unchanged.
 const sourcePickerId='bona-revf-source',destinationPickerId='bona-revf-destination';
-function supportsDirectoryPicker(){return false /* Native LAB 0.2: folder bridge not implemented */}
-function supportsFolderExport(){return supportsDirectoryPicker()}
+// Native folder import is strictly read-only. Audio uses lazy, bounded range reads.
+function nativeFolder(){return window.Capacitor?.Plugins?.BonaFolder||null}
+function supportsDirectoryPicker(){return false} // never enable the old browser write route
+function supportsFolderExport(){return false}
 let folderImportBusy=false;
-function openClassicFolder(){
- if(!folderImportBusy)$('folderInput').click();
-}
-async function importAlbumFolder(){
- if(folderImportBusy)return;
- if(!supportsDirectoryPicker())return openClassicFolder();
- folderImportBusy=true;
- try{
-  // Open synchronously from the click; the source never needs write permission.
-  const root=await window.showDirectoryPicker({mode:'read',id:sourcePickerId});
-  msg('loadStatus','Reading the selected album folder…');
-  const files=[],paths=new Map(),pending=[[root,root.name]];
-  while(pending.length){
-   const [dir,path]=pending.pop();
-   for await(const [name,entry] of dir.entries()){
-    const relative=path+'/'+name;
-    if(entry.kind==='directory')pending.push([entry,relative]);
-    else if(entry.kind==='file'&&(supported.test(name)||imagePattern.test(name))){
-     const file=await entry.getFile();
-     files.push(file);paths.set(file,relative);
-    }
+const NATIVE_CHUNK=512*1024,NATIVE_MAX_RANGE=33*1024*1024;
+class NativeAudioFile {
+ constructor(info){this.nativeId=info.id;this.name=info.name;this.size=info.size;this.lastModified=info.modified||0;this.webkitRelativePath=info.path;}
+ slice(start=0,end=this.size){
+  const bound=v=>{v=Math.trunc(Number(v)||0);return v<0?Math.max(0,this.size+v):Math.min(this.size,v)};
+  const from=bound(start),to=Math.max(from,bound(end));
+  return {size:to-from,arrayBuffer:async()=>{
+   if(to-from>NATIVE_MAX_RANGE)throw Error('Native LAB inspection range exceeds 33 MiB.');
+   const data=new Uint8Array(to-from);
+   for(let pos=from;pos<to;){
+    const count=Math.min(NATIVE_CHUNK,to-pos),result=await nativeFolder().read({id:this.nativeId,offset:String(pos),count});
+    const bytes=atob(result.data);if(bytes.length!==count)throw Error('Incomplete native file read. Re-select the original.');
+    for(let i=0;i<count;i++)data[pos-from+i]=bytes.charCodeAt(i);
+    pos+=count;
    }
+   return data.buffer;
+  }};
+ }
+ async arrayBuffer(){return this.slice().arrayBuffer()}
+}
+async function updateNativeFolderStatus(){
+ const p=nativeFolder();$('folderBtn').disabled=!p;$('reopenFolderBtn').disabled=true;$('forgetFolderBtn').disabled=!p;
+ if(!p){msg('nativeFolderStatus','Native folder bridge unavailable. Individual audio-file selection remains available.','warn');return}
+ try{const s=await p.status();$('reopenFolderBtn').disabled=!s.available;msg('nativeFolderStatus',s.available?'Remembered source: '+s.name+' • read-only.':'No saved source folder. Choose an album folder to begin.');}
+ catch(e){msg('nativeFolderStatus','Could not check saved folder access. Choose a folder again.','warn')}
+}
+function openClassicFolder(){if(!folderImportBusy)$('folderInput').click()}
+async function importAlbumFolder(reopen=false){
+ if(folderImportBusy||healthBusy||scanBusy||zipExportBusy||folderExportBusy)return;
+ const plugin=nativeFolder();if(!plugin)return msg('loadStatus','Native folder bridge unavailable. Use Choose audio files.','warn');
+ folderImportBusy=true;folderExportLock(true);$('folderStopBtn').disabled=true;
+ try{
+  const recursive=$('includeSubfolders').checked;
+  msg('loadStatus',reopen?'Opening remembered source…':'Choose a folder in the Android picker…');
+  const response=await (reopen?plugin.reopen({recursive}):plugin.choose({recursive}));
+  if(response.cancelled)return msg('loadStatus','Folder selection cancelled. Workspace unchanged.');
+  if(!Array.isArray(response.files))throw Error('Invalid native folder response.');
+  const files=[],paths=new Map();let imagesSkipped=0,artBytes=artworks.reduce((n,a)=>n+a.file.size,0),audio=0;
+  const entries=response.files.filter(f=>f&&typeof f.id==='string'&&typeof f.name==='string'&&typeof f.path==='string'&&Number.isSafeInteger(f.size)&&f.size>=0);
+  // Leave the same filenames/metadata workflow intact. Artwork must be a real Blob for previews.
+  for(const info of entries.filter(f=>supported.test(f.name))){const f=new NativeAudioFile(info);files.push(f);paths.set(f,info.path);audio++;}
+  const images=entries.filter(f=>imagePattern.test(f.name)).sort((a,b)=>coverRank(a)-coverRank(b)||a.path.localeCompare(b.path,undefined,{numeric:true}));
+  for(const info of images){
+   if(artworks.some(a=>a.path===info.path&&a.file.size===info.size&&a.file.lastModified===(info.modified||0)))continue;
+   if(info.size===0||info.size>20*1024*1024||artBytes+info.size>40*1024*1024){imagesSkipped++;continue}
+   try{const remote=new NativeAudioFile(info);const f=new File([await remote.arrayBuffer()],info.name,{type:/\.png$/i.test(info.name)?'image/png':'image/jpeg',lastModified:info.modified||0});files.push(f);paths.set(f,info.path);artBytes+=info.size;}catch(_){imagesSkipped++}
   }
-  await addFiles(files,paths);
- }catch(e){
-  if(e?.name==='AbortError')msg('loadStatus','No album folder selected. If the browser blocked the choice, try the classic folder picker.','warn');
-  else msg('loadStatus','The album folder could not be read. Try “Use classic folder picker” or “Choose audio files”. Original files are untouched.','warn');
- }finally{folderImportBusy=false;}
+  if(files.length){await addFiles(files,paths);}else msg('loadStatus','No supported audio or readable artwork in this folder.','warn');
+  const note=`\nSource: ${response.name} • ${audio} audio candidate(s).${!recursive&&response.subdirs?' '+response.subdirs+' subfolder(s) not scanned. Tick Include subfolders to scan them.':''}${response.skipped?' '+response.skipped+' unavailable/virtual item(s) skipped.':''}${imagesSkipped?' '+imagesSkipped+' image(s) skipped (unreadable or artwork memory limit).':''}${!response.remembered?' Read permission is session-only; choose the folder again after restarting.':''}`;
+  $('loadStatus').textContent+=note;
+ }catch(e){msg('loadStatus','Folder import stopped: '+(e.message||String(e))+' Original files remain untouched. Individual selection is still available.','warn');}
+ finally{folderImportBusy=false;folderExportLock(false);await updateNativeFolderStatus();}
+}
+async function forgetNativeFolder(){
+ if(folderImportBusy||healthBusy||scanBusy)return;
+ if(!confirm('Forget all saved folder permissions? Native audio connections in the workshop will be disconnected and current artwork selections cleared. Track edits remain, and music files will not be changed.'))return;
+ const p=nativeFolder();if(!p)return;
+ folderImportBusy=true;folderExportLock(true);$('folderStopBtn').disabled=true;
+ try{const r=await p.forget();for(const x of items){if(x.file?.nativeId){x.file=null;x.virtual=true;x.needsReattach=true;}}
+  revokeArtworks();renderCover();showHealthReport([]);msg('loadStatus',`Released ${r.released} saved folder permission(s). ${r.failed?'Some permissions could not be released; check Android app settings. ':''}Native audio disconnected. Track edits retained. No originals changed.`,r.failed?'warn':'');
+ }catch(e){msg('loadStatus','Could not forget folder access: '+(e.message||String(e)),'warn');}
+ finally{folderImportBusy=false;folderExportLock(false);await updateNativeFolderStatus();}
 }
 function folderHint(){
- return "Native LAB 0.2: folder export is disabled. Use the browser edition for exporting music.";
+ return "Native LAB 0.3: folder export is disabled. Use the browser edition for exporting music.";
  /* Native folder integration is planned for a later build. */
  if(!window.isSecureContext)return 'Direct folder export needs HTTPS. Upload this LAB page to GitHub Pages to test it; local HTML can still use ZIP export.';
  if(typeof window.showDirectoryPicker!=='function')return 'This browser cannot open a writable destination folder. Please use the proven ZIP exporter instead.';
@@ -1049,7 +1086,7 @@ function folderErrorExplanation(e){
  return raw;
 }
 async function exportDirectFolder(){
- return msg("folderStatus","Native LAB 0.2: direct folder export is disabled.","warn");
+ return msg("folderStatus","Native LAB 0.3: direct folder export is disabled.","warn");
  if(folderExportBusy||zipExportBusy||healthBusy)return;
  const originalSelection=currentSelected();if(!originalSelection.length)return msg('folderStatus','Select some real music files first.','warn');
  if(originalSelection.some(x=>x.virtual||!x.file))return msg('folderStatus','Sample or recovered entries have no connected audio. Re-select the original files before exporting.','warn');
@@ -1121,7 +1158,7 @@ async function exportDirectFolder(){
 }
 
 async function exportZIP(){
- return msg("outStatus","Native LAB 0.2: ZIP export is disabled.","warn");
+ return msg("outStatus","Native LAB 0.3: ZIP export is disabled.","warn");
  const chosen=currentSelected();if(!chosen.length||zipExportBusy||folderExportBusy||healthBusy)return;
  if(chosen.some(x=>x.virtual))return msg('outStatus','Sample entries do not contain audio. Choose actual files to export renamed copies.','warn');
  if(syncWarnings()&&chosen.some(x=>x.problem.includes('Duplicate')))return msg('outStatus','Resolve duplicate output filenames before exporting.','warn');
@@ -1195,7 +1232,7 @@ function recoverySnapshot(){
  });
  const formIds=['folderName','autoStart','autoStep','autoDisc','autoMode','pattern','zipName','zipLimit','autoExtract','writeTags','mixInTitle','coverOptimise','bulkArtist','bulkAlbumArtist','bulkAlbum','bulkYear','bulkDisc','bulkNotes','smartCaps'];
  const form={};for(const id of formIds){const e=$(id);form[id]=e.type==='checkbox'?e.checked:e.value}
- return {app:'Bona Batch Music Editor',schema:1,createdAt:new Date().toISOString(),sourceVersion:'native-lab-0.2',form,zipNameCustomized,folderNameCustomized,tracks,cover:{fileName:activeArtwork()?.file?.name||'',apply:coverApply},note:'No audio files or artwork bytes included. Re-select the originals after restoration.'};
+ return {app:'Bona Batch Music Editor',schema:1,createdAt:new Date().toISOString(),sourceVersion:'native-lab-0.3',form,zipNameCustomized,folderNameCustomized,tracks,cover:{fileName:activeArtwork()?.file?.name||'',apply:coverApply},note:'No audio files or artwork bytes included. Re-select the originals after restoration.'};
 }
 function queueAutosave(){
  if(!allowAutosave)return;
@@ -1211,10 +1248,10 @@ function writeBrowserAutosave(){
 function checkAutosave(){
  try{const data=JSON.parse(localStorage.getItem(recoveryKey)||'null');if(data?.app==='Bona Batch Music Editor'&&Array.isArray(data.tracks)&&data.tracks.length){
   $('restoreAutosaveBtn').disabled=false;
-  msg('rescueStatus',`Browser saved ${data.tracks.length} track edit(s) from ${new Date(data.createdAt).toLocaleString()}. You can recover them, but you must re-select the audio files to export.`);
+  msg('rescueStatus',`App saved ${data.tracks.length} track edit(s) from ${new Date(data.createdAt).toLocaleString()}. You can recover them, but you must re-select the audio files to export.`);
   return;
  }}catch(_){ }
- msg('rescueStatus','No saved browser session found. Download a project backup before leaving a large batch; this is more dependable than browser autosave.');
+ msg('rescueStatus','No saved app session found. Use test projects only; backup export is not enabled.');
 }
 function saveRecoveryProject(){
  if(!items.length)return msg('rescueStatus','Nothing to save yet. Load an album or some tracks first.','warn');
@@ -1260,14 +1297,14 @@ async function restoreProjectFile(file){
  catch(e){msg('rescueStatus','Could not restore project: '+(e.message||String(e)),'error')}
 }
 function restoreBrowserAutosave(){
- try{const data=JSON.parse(localStorage.getItem(recoveryKey)||'null');applyRecoveredProject(data,'this browser autosave')}
- catch(_){msg('rescueStatus','No readable browser autosave found. Try your downloaded Bona Project JSON file.','warn')}
+ try{const data=JSON.parse(localStorage.getItem(recoveryKey)||'null');applyRecoveredProject(data,'this app autosave')}
+ catch(_){msg('rescueStatus','No readable app autosave found. You may restore an existing Bona Project JSON file.','warn')}
 }
 function forgetAutosave(){
- if(!confirm('Forget the browser autosave? This will NOT delete your music or downloaded project backup.'))return;
+ if(!confirm('Forget the app autosave? This will NOT delete your music or downloaded project backup.'))return;
  try{localStorage.removeItem(recoveryKey)}catch(_){ }
  $('restoreAutosaveBtn').disabled=true;
- msg('rescueStatus','Browser autosave forgotten. Downloaded project backup files are unaffected.');
+ msg('rescueStatus','App autosave forgotten. Downloaded project backup files are unaffected.');
 }
 // === V0.5: Accurate duration investigation, no audio playback. ===
 const validSeconds=s=>Number.isFinite(s)&&s>0.5&&s<48*3600;
@@ -1376,7 +1413,7 @@ async function browserMediaDuration(file){
  return await new Promise(resolve=>{
   let done=false;const timer=setTimeout(()=>finish(null),5500);
   function finish(value){if(done)return;done=true;clearTimeout(timer);audio.pause();audio.removeAttribute('src');audio.load();URL.revokeObjectURL(url);resolve(value)}
-  function inspect(){if(validSeconds(audio.duration))finish({seconds:audio.duration,method:'Browser audio metadata',confidence:'browser'});
+  function inspect(){if(validSeconds(audio.duration))finish({seconds:audio.duration,method:'WebView audio metadata',confidence:'browser'});
    else if(audio.duration===Infinity){try{audio.currentTime=1e10}catch(_){}}}
   audio.addEventListener('loadedmetadata',inspect);audio.addEventListener('durationchange',inspect);audio.addEventListener('seeked',inspect);
   audio.addEventListener('error',()=>finish(null));audio.src=url;audio.load();
@@ -1391,7 +1428,7 @@ async function investigateDuration(file){
   else if(ext==='.aac')result=await readAACDuration(file);
   else if(ext==='.wav')result=await readWavDuration(file);
  }catch(_){result=null}
- if(!result){try{result=await browserMediaDuration(file)}catch(_){result=null}}
+ if(!result){try{if(file.nativeId){const d=await nativeFolder().duration({id:file.nativeId});const seconds=d.milliseconds/1000;if(validSeconds(seconds))result={seconds,method:'Android audio metadata',confidence:'native'};}else result=await browserMediaDuration(file)}catch(_){result=null}}
  return result;
 }
 async function scanDurations(){
@@ -1416,7 +1453,7 @@ async function scanDurations(){
  msg('durationStatus',`Finished scanning ${targets.length} track(s): ${found} timed${estimated?' ('+estimated+' approximate)':''}, ${missing} not measured, ${skipped} existing time(s) preserved.${failures.length?'\nNeeds review: '+failures.slice(0,8).join('; ')+(failures.length>8?'…':''):''}\nOriginal files were not changed.`,missing?'warn':'');
 }
 
-$('coverPickBtn').addEventListener('click',()=>$('coverFileInput').click());$('coverFileInput').addEventListener('change',e=>{const n=receiveArtwork(e.target.files);if(n)msg('loadStatus','Added '+n+' cover image(s). Select one and press Use selected cover when ready.');e.target.value=''});$('coverSelect').addEventListener('change',chooseArtwork);$('coverUseBtn').addEventListener('click',applyArtwork);$('coverKeepBtn').addEventListener('click',keepArtwork);$('folderBtn').addEventListener('click',importAlbumFolder);$('classicFolderBtn').classList.toggle('hide',!supportsDirectoryPicker());$('classicFolderBtn').addEventListener('click',openClassicFolder);$('filesBtn').addEventListener('click',()=>$('filesInput').click());$('folderInput').addEventListener('change',async e=>{await addFiles(e.target.files);e.target.value=''});$('filesInput').addEventListener('change',async e=>{await addFiles(e.target.files);e.target.value=''});$('demoBtn').addEventListener('click',samples);$('emptyBtn').addEventListener('click',()=>{if(items.length&&!confirm('Clear the current unsaved workspace? Original files will not be affected.'))return;plainSuggestions.clear();numberTitleSuggestions.clear();resetAssemblyHistory();items=[];$('optimiseExistingLarge').checked=false;showHealthReport([]);zipNameCustomized=false;folderNameCustomized=false;revokeArtworks();renderCover();refreshAll();try{localStorage.removeItem(recoveryKey)}catch(_){}$('restoreAutosaveBtn').disabled=true;msg('loadStatus','Workspace cleared. Original files remain untouched.')});$('bulkBtn').addEventListener('click',applyBulk);$('matchArtistsBtn').addEventListener('click',matchingArtists);$('clearAlbumBtn').addEventListener('click',clearSelectedAlbumFields);$('commonTagsBtn').addEventListener('click',findCommonTags);$('clearBulkBoxesBtn').addEventListener('click',clearBulkEntryBoxes);$('applyNotesBtn').addEventListener('click',applyAlbumComments);$('clearNotesBtn').addEventListener('click',clearAlbumComments);$('suggestPlainVersions').addEventListener('click',findPlainVersions);$('inspectTitleNumbers').addEventListener('click',inspectTitleNumbers);$('expandAll').addEventListener('click',()=>expandAll(true));$('collapseAll').addEventListener('click',()=>expandAll(false));$('extractLikely').addEventListener('click',()=>extractSelected(false));$('extractAllSuffixes').addEventListener('click',()=>extractSelected(true));$('seqBtn').addEventListener('click',numbering);$('autoPreviewBtn').addEventListener('click',previewAutoNumber);$('autoApplyBtn').addEventListener('click',applyAutoNumber);$('autoUndoBtn').addEventListener('click',undoAssembly);for(const id of ['autoStart','autoStep','autoDisc','autoMode'])$(id).addEventListener('input',()=>{syncAutoNumberMode();invalidateAutoPlan();queueAutosave()});$('selectAll').addEventListener('change',e=>{items.forEach(x=>x.selected=e.target.checked);invalidateAutoPlan();refreshAll()});$('preset').addEventListener('change',usePreset);$('pattern').addEventListener('input',refreshStatsWithoutRender);$('savePreset').addEventListener('click',savePreset);$('deletePreset').addEventListener('click',deletePreset);$('csvBtn').addEventListener('click',exportCSV);$('zipBtn').addEventListener('click',exportZIP);$('folderExportBtn').addEventListener('click',exportDirectFolder);$('folderStopBtn').addEventListener('click',()=>{if(folderExportBusy){folderStopRequested=true;msg('folderStatus','Stop requested. Bona will finish the current track and leave completed copies in the new output folder. Original files are safe.','warn')}});$('zipName').addEventListener('input',()=>{zipNameCustomized=true;resetZipProgress()});$('suggestZipBtn').addEventListener('click',()=>{zipNameCustomized=false;autoZipName()});$('scanDurationBtn').addEventListener('click',scanDurations);for(const id of ['writeTags','mixInTitle','zipLimit','coverOptimise'])$(id).addEventListener('change',resetZipProgress);
+$('coverPickBtn').addEventListener('click',()=>$('coverFileInput').click());$('coverFileInput').addEventListener('change',e=>{const n=receiveArtwork(e.target.files);if(n)msg('loadStatus','Added '+n+' cover image(s). Select one and press Use selected cover when ready.');e.target.value=''});$('coverSelect').addEventListener('change',chooseArtwork);$('coverUseBtn').addEventListener('click',applyArtwork);$('coverKeepBtn').addEventListener('click',keepArtwork);$('folderBtn').addEventListener('click',()=>importAlbumFolder(false));$('reopenFolderBtn').addEventListener('click',()=>importAlbumFolder(true));$('forgetFolderBtn').addEventListener('click',forgetNativeFolder);$('classicFolderBtn').classList.toggle('hide',!supportsDirectoryPicker());$('classicFolderBtn').addEventListener('click',openClassicFolder);$('filesBtn').addEventListener('click',()=>$('filesInput').click());$('folderInput').addEventListener('change',async e=>{await addFiles(e.target.files);e.target.value=''});$('filesInput').addEventListener('change',async e=>{await addFiles(e.target.files);e.target.value=''});$('demoBtn').addEventListener('click',samples);$('emptyBtn').addEventListener('click',()=>{if(items.length&&!confirm('Clear the current unsaved workspace? Original files will not be affected.'))return;plainSuggestions.clear();numberTitleSuggestions.clear();resetAssemblyHistory();items=[];$('optimiseExistingLarge').checked=false;showHealthReport([]);zipNameCustomized=false;folderNameCustomized=false;revokeArtworks();renderCover();refreshAll();try{localStorage.removeItem(recoveryKey)}catch(_){}$('restoreAutosaveBtn').disabled=true;msg('loadStatus','Workspace cleared. Original files remain untouched.')});$('bulkBtn').addEventListener('click',applyBulk);$('matchArtistsBtn').addEventListener('click',matchingArtists);$('clearAlbumBtn').addEventListener('click',clearSelectedAlbumFields);$('commonTagsBtn').addEventListener('click',findCommonTags);$('clearBulkBoxesBtn').addEventListener('click',clearBulkEntryBoxes);$('applyNotesBtn').addEventListener('click',applyAlbumComments);$('clearNotesBtn').addEventListener('click',clearAlbumComments);$('suggestPlainVersions').addEventListener('click',findPlainVersions);$('inspectTitleNumbers').addEventListener('click',inspectTitleNumbers);$('expandAll').addEventListener('click',()=>expandAll(true));$('collapseAll').addEventListener('click',()=>expandAll(false));$('extractLikely').addEventListener('click',()=>extractSelected(false));$('extractAllSuffixes').addEventListener('click',()=>extractSelected(true));$('seqBtn').addEventListener('click',numbering);$('autoPreviewBtn').addEventListener('click',previewAutoNumber);$('autoApplyBtn').addEventListener('click',applyAutoNumber);$('autoUndoBtn').addEventListener('click',undoAssembly);for(const id of ['autoStart','autoStep','autoDisc','autoMode'])$(id).addEventListener('input',()=>{syncAutoNumberMode();invalidateAutoPlan();queueAutosave()});$('selectAll').addEventListener('change',e=>{items.forEach(x=>x.selected=e.target.checked);invalidateAutoPlan();refreshAll()});$('preset').addEventListener('change',usePreset);$('pattern').addEventListener('input',refreshStatsWithoutRender);$('savePreset').addEventListener('click',savePreset);$('deletePreset').addEventListener('click',deletePreset);$('csvBtn').addEventListener('click',exportCSV);$('zipBtn').addEventListener('click',exportZIP);$('folderExportBtn').addEventListener('click',exportDirectFolder);$('folderStopBtn').addEventListener('click',()=>{if(folderExportBusy){folderStopRequested=true;msg('folderStatus','Stop requested. Bona will finish the current track and leave completed copies in the new output folder. Original files are safe.','warn')}});$('zipName').addEventListener('input',()=>{zipNameCustomized=true;resetZipProgress()});$('suggestZipBtn').addEventListener('click',()=>{zipNameCustomized=false;autoZipName()});$('scanDurationBtn').addEventListener('click',scanDurations);for(const id of ['writeTags','mixInTitle','zipLimit','coverOptimise'])$(id).addEventListener('change',resetZipProgress);
 $('folderName').addEventListener('input',()=>{folderNameCustomized=true;queueAutosave()});
 $('suggestFolderBtn').addEventListener('click',()=>{folderNameCustomized=false;autoZipName();queueAutosave()});
 $('numberDiagnosticsCSV').addEventListener('click',exportNumberDiagnostics);
@@ -1430,6 +1467,6 @@ for(const id of ['pattern','zipName','autoExtract','writeTags','mixInTitle','zip
 for(const id of ['pattern','zipName','bulkArtist','bulkAlbumArtist','bulkAlbum','bulkYear','bulkDisc','bulkNotes'])$(id).addEventListener('input',queueAutosave);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')writeBrowserAutosave()});
 window.addEventListener('pagehide',writeBrowserAutosave);
-wireBulkCaps();readPresets();renderCover();refreshAll();allowAutosave=true;checkAutosave();msg('folderStatus',folderHint(),supportsFolderExport()?'':'warn');
+wireBulkCaps();readPresets();renderCover();refreshAll();allowAutosave=true;checkAutosave();updateNativeFolderStatus();msg('folderStatus',folderHint(),supportsFolderExport()?'':'warn');
 })();
 </script></body></html>
