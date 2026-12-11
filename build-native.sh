@@ -11,7 +11,7 @@ cd "$WORK"
 cat > package.json <<'JSON'
 {
   "name": "bona-batch-editor-native",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "dependencies": {
     "@capacitor/core": "7.4.1",
@@ -34,18 +34,28 @@ JSON
 npm install --no-audit --no-fund
 npx --no-install cap add android
 npx --no-install cap sync android
-# Register our own read-only plugin, no additional third-party native dependency.
+# Register our own native folder plugin, no additional third-party native dependency.
 JAVA_DIR=android/app/src/main/java/uk/bona/batchmusic/nativelab
 mkdir -p "$JAVA_DIR"
 cp "$ROOT/BonaFolderPlugin.java" "$JAVA_DIR/BonaFolderPlugin.java"
 cat > "$JAVA_DIR/MainActivity.java" <<'JAVA'
 package uk.bona.batchmusic.nativelab;
 import android.os.Bundle;
+import android.graphics.Color;
+import androidx.core.view.WindowCompat;
 import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override public void onCreate(Bundle savedInstanceState) {
         registerPlugin(BonaFolderPlugin.class);
         super.onCreate(savedInstanceState);
+        applySystemBars();
+    }
+    @Override public void onResume() { super.onResume(); applySystemBars(); }
+    private void applySystemBars() {
+        getWindow().setStatusBarColor(Color.WHITE);
+        getWindow().setNavigationBarColor(Color.WHITE);
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightStatusBars(true);
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightNavigationBars(true);
     }
 }
 JAVA
@@ -56,8 +66,8 @@ python3 - <<'PY'
 from pathlib import Path
 import re
 p=Path('android/app/build.gradle')
-s=p.read_text();s,n=re.subn(r'versionName\s+"[^"]*"', 'versionName "0.3.0"',s,count=1);assert n==1
-s,n=re.subn(r'versionCode\s+\d+', 'versionCode 3',s,count=1);assert n==1;p.write_text(s)
+s=p.read_text();s,n=re.subn(r'versionName\s+"[^"]*"', 'versionName "0.4.0"',s,count=1);assert n==1
+s,n=re.subn(r'versionCode\s+\d+', 'versionCode 4',s,count=1);assert n==1;p.write_text(s)
 p=Path('android/app/src/main/AndroidManifest.xml')
 s=p.read_text();s,n=re.subn(r'android:icon="[^"]*"','android:icon="@drawable/bona_launcher"',s,count=1);assert n==1;s=re.sub(r'android:roundIcon="[^"]*"','android:roundIcon="@drawable/bona_launcher"',s)
 # Remove INTERNET from the main manifest and block a library from reintroducing it.
@@ -92,7 +102,7 @@ cd "$WORK/android"
 TOOLS="$ANDROID_HOME/build-tools/35.0.0"
 UNSIGNED="$PWD/app/build/outputs/apk/release/app-release-unsigned.apk"
 ALIGNED="$WORK/bona-aligned.apk"
-APK="$ROOT/dist/Bona_Native_LAB_0.3.0.apk"
+APK="$ROOT/dist/Bona_Native_LAB_0.4.0.apk"
 "$TOOLS/zipalign" -P 16 -f 4 "$UNSIGNED" "$ALIGNED"
 "$TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-type PKCS12 --ks-key-alias bona-release --ks-pass env:BONA_KEYSTORE_PASSWORD --key-pass env:BONA_KEYSTORE_PASSWORD --out "$APK" "$ALIGNED"
 unset BONA_KEYSTORE_PASSWORD
@@ -105,13 +115,13 @@ python3 - "$ROOT" "$WORK" <<'PY2'
 from pathlib import Path
 from zipfile import ZipFile
 import sys,hashlib
-root,work=map(Path,sys.argv[1:]);apk=root/'dist/Bona_Native_LAB_0.3.0.apk'
+root,work=map(Path,sys.argv[1:]);apk=root/'dist/Bona_Native_LAB_0.4.0.apk'
 with ZipFile(apk) as z:
     assert z.testzip() is None, 'APK archive is damaged'
     assert z.read('assets/public/index.html')==(root/'bona-native.html').read_bytes(), 'Bundled HTML differs from input'
 badging=(work/'badging.txt').read_text(); permissions=(work/'permissions.txt').read_text()
 assert "name='uk.bona.batchmusic.nativelab'" in badging
-assert "versionCode='3'" in badging and "versionName='0.3.0'" in badging
+assert "versionCode='4'" in badging and "versionName='0.4.0'" in badging
 assert 'application-debuggable' not in badging, 'Unexpected debug build'
 for permission in ['INTERNET','MANAGE_EXTERNAL_STORAGE','READ_EXTERNAL_STORAGE','WRITE_EXTERNAL_STORAGE','READ_MEDIA_AUDIO','READ_MEDIA_IMAGES','READ_MEDIA_VIDEO','ACCESS_FINE_LOCATION','ACCESS_COARSE_LOCATION','CAMERA','RECORD_AUDIO']:
     assert 'android.permission.'+permission not in permissions, 'Unexpected permission: '+permission

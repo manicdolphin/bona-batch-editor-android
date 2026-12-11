@@ -34,7 +34,7 @@ import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Read-only SAF bridge. No arbitrary path, write, delete, network or broad storage API. */
+/** SAF source reader and constrained fresh-folder copy writer. No original writes, delete or network API. */
 @CapacitorPlugin(name = "BonaFolder")
 public class BonaFolderPlugin extends Plugin {
     private static final int READ = Intent.FLAG_GRANT_READ_URI_PERMISSION;
@@ -44,8 +44,8 @@ public class BonaFolderPlugin extends Plugin {
     private final Map<String, Entry> entries = new HashMap<>();
     private final Map<Uri, String> tokens = new HashMap<>();
     private static final class Entry {
-        final Uri uri; final long size;
-        Entry(Uri uri, long size) { this.uri = uri; this.size = size; }
+        final Uri uri, tree; final long size, modified;
+        Entry(Uri uri, Uri tree, long size, long modified) { this.uri=uri; this.tree=tree; this.size=size; this.modified=modified; }
     }
     private static final class Dir {
         final String id, path;
@@ -128,11 +128,11 @@ public class BonaFolderPlugin extends Plugin {
         worker.execute(() -> {
             int released=0, failed=0;
             for (UriPermission p : resolver().getPersistedUriPermissions()) {
-                if (!p.isReadPermission() || !isTree(p.getUri())) continue;
+                if (!p.isReadPermission() || !isTree(p.getUri()) || p.getUri().equals(destination())) continue;
                 try { resolver().releasePersistableUriPermission(p.getUri(), READ); released++; }
                 catch (Exception e) { failed++; }
             }
-            prefs().edit().clear().apply(); entries.clear(); tokens.clear();
+            prefs().edit().remove("source").remove("label").apply(); entries.clear(); tokens.clear();
             JSObject response = new JSObject(); response.put("released", released); response.put("failed", failed); call.resolve(response);
         });
     }
@@ -162,7 +162,7 @@ public class BonaFolderPlugin extends Plugin {
                     if (staged.containsKey(uri)) continue;
                     String token=tokens.get(uri); if (token==null) token=UUID.randomUUID().toString();
                     long size=c.getLong(3), modified=c.isNull(4)?0:c.getLong(4);
-                    staged.put(uri,token); newEntries.put(token,new Entry(uri,size));
+                    staged.put(uri,token); newEntries.put(token,new Entry(uri,tree,size,modified));
                     JSObject file=new JSObject(); file.put("id",token);file.put("name",name);file.put("path",path);file.put("size",size);file.put("modified",modified);files.put(file);
                 }
             }
@@ -198,6 +198,147 @@ public class BonaFolderPlugin extends Plugin {
             finally{try{retriever.release();}catch(Exception ignored){}}
         });
     }
+        private static final int WRITE = Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+    private static final String LOCAL = "com.android.externalstorage.documents";
+    private Uri outputTree, outputDir;
+    private final Map<String,String> planned = new HashMap<>();
+    private final Set<String> doneNames = new HashSet<>();
+    private TrackWriter active;
+    private static final class TrackWriter {
+        final Entry source; final Uri temporary; final String name; final long expected;
+        final java.io.OutputStream stream; final java.security.MessageDigest digest;
+        long count=0;
+        TrackWriter(Entry source, Uri temp, String name, long expected, java.io.OutputStream stream) throws Exception {
+            this.source=source;this.temporary=temp;this.name=name;this.expected=expected;this.stream=stream;this.digest=java.security.MessageDigest.getInstance("SHA-256");
+        }
+        void write(byte[] data,int n) throws IOException {
+            if(n<0||n>expected-count)throw new IOException("Output exceeds planned size.");
+            stream.write(data,0,n);digest.update(data,0,n);count+=n;
+        }
+    }
+    private Uri destination(){String s=prefs().getString("destination",null);return s==null?null:Uri.parse(s);}
+    private boolean writable(Uri uri){
+        if(uri==null||!LOCAL.equals(uri.getAuthority()))return false;
+        for(UriPermission p:resolver().getPersistedUriPermissions())if(uri.equals(p.getUri())&&p.isReadPermission()&&p.isWritePermission())return true;
+        return false;
+    }
+    @PluginMethod public void destinationStatus(PluginCall call){worker.execute(()->{
+        try{Uri d=destination();boolean ok=writable(d);JSObject r=new JSObject();r.put("available",ok);r.put("name",ok?prefs().getString("destinationLabel","Saved destination"):"");call.resolve(r);}catch(Exception e){call.reject(message(e));}
+    });}
+    @PluginMethod public void chooseDestination(PluginCall call){
+        Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+        i.addFlags(READ|WRITE|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION|Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
+        Uri previous=destination();if(Build.VERSION.SDK_INT>=26&&writable(previous))i.putExtra(DocumentsContract.EXTRA_INITIAL_URI,previous);
+        getActivity().runOnUiThread(()->{try{startActivityForResult(call,i,"destinationChosen");}catch(Exception e){call.reject("Destination picker could not open.");}});
+    }
+    @ActivityCallback private void destinationChosen(PluginCall call,ActivityResult result){
+        if(call==null)return;Intent data=result.getData();
+        if(result.getResultCode()!=Activity.RESULT_OK||data==null||data.getData()==null){JSObject r=new JSObject();r.put("cancelled",true);call.resolve(r);return;}
+        Uri tree=data.getData();worker.execute(()->{try{
+            if(outputDir!=null)throw new IOException("Finish the current export first.");
+            if(!isTree(tree)||!LOCAL.equals(tree.getAuthority()))throw new IOException("This trial writes only to local Android storage, not cloud or other providers.");
+            if((data.getFlags()&(READ|WRITE))!=(READ|WRITE))throw new IOException("Read and write permission is required for destination only.");
+            resolver().takePersistableUriPermission(tree,READ|WRITE);
+            if(!writable(tree))throw new IOException("Destination permission could not be remembered.");
+            String label=nameOf(DocumentsContract.buildDocumentUriUsingTree(tree,DocumentsContract.getTreeDocumentId(tree)));
+            Uri old=destination();prefs().edit().putString("destination",tree.toString()).putString("destinationLabel",label).apply();
+            if(old!=null&&!old.equals(tree))releaseDestination(old);
+            JSObject r=new JSObject();r.put("name",label);call.resolve(r);
+        }catch(Exception e){call.reject("Cannot use destination: "+message(e));}});
+    }
+    private void releaseDestination(Uri uri){
+        if(uri==null)return;boolean source=uri.equals(remembered());
+        for(Entry e:entries.values())if(uri.equals(e.tree))source=true;
+        try{resolver().releasePersistableUriPermission(uri,source?WRITE:READ|WRITE);}catch(Exception ignored){}
+    }
+    @PluginMethod public void forgetDestination(PluginCall call){worker.execute(()->{
+        if(outputDir!=null){call.reject("Finish export first.");return;}
+        releaseDestination(destination());prefs().edit().remove("destination").remove("destinationLabel").apply();call.resolve();
+    });}
+    private static String normalizedId(String id){return id.toLowerCase(Locale.ROOT).replaceAll("/+$","");}
+    private static boolean inside(String child,String parent){
+        child=normalizedId(child);parent=normalizedId(parent);return child.equals(parent)||child.startsWith(parent.endsWith(":")?parent:parent+"/");
+    }
+    private void verifySource(Entry e)throws IOException{
+        try(Cursor c=resolver().query(e.uri,new String[]{Document.COLUMN_SIZE,Document.COLUMN_LAST_MODIFIED},null,null,null)){
+            if(c==null||!c.moveToFirst()||c.isNull(0)||c.getLong(0)!=e.size||(e.modified>0&&(c.isNull(1)||c.getLong(1)!=e.modified)))throw new IOException("Source changed or is inaccessible. Reload the original folder.");
+        }
+    }
+    private static void checkName(String n,boolean audio)throws IOException{
+        if(n==null||n.isEmpty()||n.equals(".")||n.equals("..")||n.startsWith(".")||n.endsWith(".")||n.endsWith(" ")||n.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>240)throw new IOException("Invalid or too long output name.");
+        for(int i=0;i<n.length();i++){char c=n.charAt(i);if(c<32||c==127||"\\/:*?\"<>|".indexOf(c)>=0)throw new IOException("Invalid output name.");}
+        if(n.matches("(?i)^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\\..*)?$"))throw new IOException("Reserved output name.");
+        if(audio&&!n.toLowerCase(Locale.ROOT).matches(".*\\.(mp3|m4a|aac|flac|ogg|wav|aiff|aif|wma)$"))throw new IOException("Unsupported output extension.");
+    }
+    private Map<String,String> children(Uri tree,Uri dir)throws IOException{
+        Map<String,String> list=new HashMap<>();Uri u=DocumentsContract.buildChildDocumentsUriUsingTree(tree,DocumentsContract.getDocumentId(dir));
+        try(Cursor c=resolver().query(u,new String[]{Document.COLUMN_DISPLAY_NAME,Document.COLUMN_DOCUMENT_ID},null,null,null)){
+            if(c==null)throw new IOException("Cannot inspect destination folder.");int rows=0;
+            while(c.moveToNext()){if(++rows>MAX_ROWS)throw new IOException("Destination has too many entries.");if(c.getString(0)!=null)list.put(c.getString(0).toLowerCase(Locale.ROOT),c.getString(1));}
+        }return list;
+    }
+    private void requireChild(Uri tree,Uri dir,Uri child)throws IOException{
+        if(child==null||!LOCAL.equals(child.getAuthority())||!inside(DocumentsContract.getDocumentId(child),DocumentsContract.getDocumentId(dir))||normalizedId(DocumentsContract.getDocumentId(child)).equals(normalizedId(DocumentsContract.getDocumentId(dir))))throw new IOException("Provider did not create a new child safely.");
+    }
+    @PluginMethod public void beginBatch(PluginCall call){worker.execute(()->{try{
+        if(outputDir!=null||active!=null)throw new IOException("An export is already active.");
+        Uri tree=destination();if(!writable(tree))throw new IOException("Choose a writable destination folder first.");
+        String destId=DocumentsContract.getTreeDocumentId(tree);String base=call.getString("name");checkName(base,false);
+        JSArray tracks=call.getArray("tracks");if(tracks==null||tracks.length()==0||tracks.length()>MAX_FILES)throw new IOException("Invalid export selection.");
+        Map<String,String> next=new HashMap<>();Set<String> names=new HashSet<>();
+        for(int i=0;i<tracks.length();i++){
+            org.json.JSONObject t=tracks.getJSONObject(i);String id=t.getString("id"),name=t.getString("name");checkName(name,true);
+            Entry e=entries.get(id);if(e==null||e.size<=0||!LOCAL.equals(e.tree.getAuthority()))throw new IOException("Select real local audio through native folder import before exporting.");
+            String sourceId=DocumentsContract.getTreeDocumentId(e.tree);
+            if(inside(destId,sourceId))throw new IOException("Destination is the source folder or inside it. Choose a separate output location.");
+            if(!names.add(name.toLowerCase(Locale.ROOT))||next.put(id,name)!=null)throw new IOException("Duplicate output or source track.");verifySource(e);
+        }
+        Uri parent=DocumentsContract.buildDocumentUriUsingTree(tree,destId);Map<String,String> before=children(tree,parent);String name=null;
+        for(int i=1;i<=100;i++){String candidate=i==1?base:base+" ("+i+")";checkName(candidate,false);if(!before.containsKey(candidate.toLowerCase(Locale.ROOT))){name=candidate;break;}}
+        if(name==null)throw new IOException("No unique new output folder name available.");
+        Uri dir=DocumentsContract.createDocument(resolver(),parent,Document.MIME_TYPE_DIR,name);requireChild(tree,parent,dir);
+        String dirId=DocumentsContract.getDocumentId(dir);if(before.containsValue(dirId)||!children(tree,dir).isEmpty())throw new IOException("Output folder is not fresh and empty. Nothing written.");
+        for(String id:next.keySet()){Entry e=entries.get(id);if(inside(dirId,DocumentsContract.getTreeDocumentId(e.tree)))throw new IOException("Created folder overlaps a source. Nothing written.");}
+        String actual=nameOf(dir);if(before.containsKey(actual.toLowerCase(Locale.ROOT)))throw new IOException("Output folder name already existed. Nothing written.");
+        outputTree=tree;outputDir=dir;planned.clear();planned.putAll(next);doneNames.clear();JSObject r=new JSObject();r.put("name",actual);call.resolve(r);
+    }catch(Exception e){call.reject("Cannot start export: "+message(e));}});}
+    @PluginMethod public void beginTrack(PluginCall call){worker.execute(()->{try{
+        if(outputDir==null||active!=null)throw new IOException("No available export session.");
+        String id=call.getString("id"),name=planned.get(id);Entry e=entry(call);verifySource(e);
+        if(name==null||doneNames.contains(name)||children(outputTree,outputDir).containsKey(name.toLowerCase(Locale.ROOT)))throw new IOException("Output already exists or was not planned.");
+        long expected=Long.parseLong(call.getString("expected","-1"));if(expected<=0||expected>e.size+17L*1024*1024)throw new IOException("Invalid planned size.");
+        String tmp="Bona-partial-"+UUID.randomUUID()+".tmp";Map<String,String> before=children(outputTree,outputDir);
+        Uri part=DocumentsContract.createDocument(resolver(),outputDir,"application/octet-stream",tmp);requireChild(outputTree,outputDir,part);
+        if(before.containsValue(DocumentsContract.getDocumentId(part))||!tmp.equals(nameOf(part)))throw new IOException("Provider did not create a unique temporary output.");
+        java.io.OutputStream stream=resolver().openOutputStream(part,"w");if(stream==null)throw new IOException("Cannot open new output file.");
+        try{active=new TrackWriter(e,part,name,expected,stream);}catch(Exception ex){stream.close();throw ex;}call.resolve();
+    }catch(Exception e){call.reject("Cannot start track: "+message(e));}});}
+    @PluginMethod public void appendChunk(PluginCall call){worker.execute(()->{try{
+        if(active==null)throw new IOException("No active track.");String data=call.getString("data","");if(data.length()>((CHUNK+2)/3)*4)throw new IOException("Chunk too large.");
+        byte[] bytes=Base64.decode(data,Base64.DEFAULT);if(bytes.length>CHUNK)throw new IOException("Chunk too large.");active.write(bytes,bytes.length);call.resolve();
+    }catch(Exception e){call.reject("Output write failed: "+message(e));}});}
+    @PluginMethod public void copyRange(PluginCall call){worker.execute(()->{try{
+        TrackWriter t=active;if(t==null)throw new IOException("No active track.");verifySource(t.source);
+        long start=Long.parseLong(call.getString("offset","-1")),len=Long.parseLong(call.getString("length","-1"));
+        if(start<0||len<0||start>t.source.size||len>t.source.size-start||len>t.expected-t.count)throw new IOException("Invalid source range.");
+        try(InputStream in=resolver().openInputStream(t.source.uri)){
+            if(in==null)throw new IOException("Cannot open source.");long remaining=start;while(remaining>0){long n=in.skip(remaining);if(n>0)remaining-=n;else{if(in.read()==-1)throw new EOFException("Source shortened.");remaining--;}}
+            byte[] b=new byte[128*1024];remaining=len;while(remaining>0){int n=in.read(b,0,(int)Math.min(b.length,remaining));if(n<=0)throw new EOFException("Source shortened.");t.write(b,n);remaining-=n;}
+        }verifySource(t.source);call.resolve();
+    }catch(Exception e){call.reject("Source copy failed: "+message(e));}});}
+    @PluginMethod public void finishTrack(PluginCall call){worker.execute(()->{try{
+        TrackWriter t=active;if(t==null)throw new IOException("No active track.");t.stream.close();if(t.count!=t.expected)throw new IOException("Incomplete output.");verifySource(t.source);
+        java.security.MessageDigest digest=java.security.MessageDigest.getInstance("SHA-256");long size=0;
+        try(InputStream in=resolver().openInputStream(t.temporary)){if(in==null)throw new IOException("Cannot verify copy.");byte[] b=new byte[128*1024];int n;while((n=in.read(b))!=-1){if(n==0)throw new IOException("Read stalled.");size+=n;if(size>t.expected)throw new IOException("Output too large.");digest.update(b,0,n);}}
+        if(size!=t.expected||!java.security.MessageDigest.isEqual(t.digest.digest(),digest.digest()))throw new IOException("Written copy failed byte verification.");
+        if(children(outputTree,outputDir).containsKey(t.name.toLowerCase(Locale.ROOT)))throw new IOException("Output filename appeared during writing. No file replaced.");
+        Uri finished=DocumentsContract.renameDocument(resolver(),t.temporary,t.name);requireChild(outputTree,outputDir,finished);
+        if(!t.name.equals(nameOf(finished)))throw new IOException("Provider changed output filename; inspect the new folder.");
+        doneNames.add(t.name);active=null;JSObject r=new JSObject();r.put("verified",true);r.put("size",size);call.resolve(r);
+    }catch(Exception e){call.reject("Copy verification failed: "+message(e));}});}
+    private void closeBatch(){if(active!=null){try{active.stream.close();}catch(Exception ignored){}active=null;}outputDir=null;outputTree=null;planned.clear();doneNames.clear();}
+    @PluginMethod public void endBatch(PluginCall call){worker.execute(()->{closeBatch();call.resolve();});}
+
     private static String message(Exception e){String m=e.getMessage();return m==null?e.getClass().getSimpleName():m;}
-    @Override protected void handleOnDestroy(){worker.shutdown();super.handleOnDestroy();}
+    @Override protected void handleOnDestroy(){worker.execute(this::closeBatch);worker.shutdown();super.handleOnDestroy();}
 }

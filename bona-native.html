@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10172b">
-<meta name="color-scheme" content="dark"><title>Bona Batch Music Editor · Native LAB 0.3</title>
+<meta name="color-scheme" content="dark"><title>Bona Batch Music Editor · Native LAB 0.4</title>
 <style>
 :root{--bg:#0d1220;--card:#172133;--card2:#111b2a;--line:#32425a;--fg:#f0f4fb;--sub:#aabacd;--mint:#84d9c1;--lav:#bcaafa;--yellow:#efd396;--red:#f1a2a7;--blue:#a9cefc}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#273454,transparent 38%),var(--bg);color:var(--fg);font:15px/1.46 system-ui,-apple-system,'Segoe UI',sans-serif}
@@ -31,18 +31,18 @@ main{max-width:1160px;padding:22px 17px 60px;margin:auto}header{display:flex;gap
 @media(max-width:780px){.auto-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recordhead{flex-wrap:wrap}.order-controls{width:100%;justify-content:flex-end}}
 @media(max-width:450px){.auto-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Native LAB 0.3 read-only workshop trial */
+/* Native LAB 0.4 native copy trial */
 #healthRows th:nth-child(2),#healthRows td:nth-child(2){white-space:nowrap;overflow-wrap:normal;min-width:76px}
 #healthRows td:nth-child(2){font-weight:750}
-#classicFolderBtn,#zipBtn,#csvBtn,#healthCsvBtn,#numberDiagnosticsCSV,#saveProjectBtn,#folderExportPanel,#suggestZipBtn{display:none!important}
+#zipName,#zipLimit,#zipHint,#classicFolderBtn,#zipBtn,#csvBtn,#healthCsvBtn,#numberDiagnosticsCSV,#saveProjectBtn,#suggestZipBtn{display:none!important}
 </style>
 
 <!-- Bona brand assets: only branding links have been added -->
 </head>
 <body><main>
 <header><div class="logo" aria-hidden="true">♫</div><div><div class="eyebrow">Really Useful App Department</div><h1>Bona Batch Music Editor</h1></div></header>
-<p class="subtitle"><span class="tag">NATIVE LAB 0.3 · METADATA HEALTH</span> &nbsp;A safer album workshop: project recovery, duration scanning and artwork. Your music files stay on your device, and originals are never modified.</p>
-<div class="notice warn"><b>Signed Android release trial · Native LAB 0.3.</b> This is the bundled, offline V0.6.2 workshop. Choose a native Android album folder or individual files. Folder access is read-only, with optional subfolder scanning and remembered source access. All file exports remain deliberately disabled. Use the existing browser edition for real export work. Original audio is never modified.</div>
+<p class="subtitle"><span class="tag">NATIVE LAB 0.4 · METADATA HEALTH</span> &nbsp;A safer album workshop: project recovery, duration scanning and artwork. Your music files stay on your device, and originals are never modified.</p>
+<div class="notice warn"><b>Signed Android release trial · Native LAB 0.4.</b> Native album folders and safe direct export are enabled for local folders. Source files are read only; destination access is separate. Bona creates new output subfolders and checks copies before finalising them. Use disposable test files. ZIP, CSV and project backup downloads remain disabled.</div>
 <section class="panel" aria-labelledby="rescueHeading">
 <h2 id="rescueHeading">0. Project rescue 🛟</h2>
 <p><b>Local app recovery trial.</b> Saved protocols and autosave use separate application storage. You can try importing an existing project JSON. File backup export is not enabled in this build; use test projects only.</p>
@@ -56,7 +56,7 @@ main{max-width:1160px;padding:22px 17px 60px;margin:auto}header{display:flex;gap
 <div class="toolbar"><button id="folderBtn" class="btn primary" type="button">📁 Choose album folder</button><button id="reopenFolderBtn" class="btn" type="button" disabled>↻ Reopen last source</button><button id="classicFolderBtn" class="btn small hide" type="button">Use classic folder picker</button><button id="filesBtn" class="btn" type="button">♫ Choose audio files</button><button id="demoBtn" class="btn" type="button">◎ Try sample album</button><button id="emptyBtn" class="btn" type="button">Clear workspace</button></div>
 <input id="folderInput" class="file-loader" type="file" webkitdirectory multiple><input id="filesInput" class="file-loader" type="file" accept=".mp3,.m4a,.aac,.flac,.ogg,.wav,.aiff,.wma,audio/*" multiple><input id="coverFileInput" class="file-loader" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple>
 <p class="hint">Folder import reads supported audio and JPEG/PNG artwork only. The app remembers granted source access until you forget it. This trial has a 1,000-file and 200-directory limit per selection; select a smaller folder if needed.</p>
-<div class="toolbar"><label class="inline"><input id="includeSubfolders" type="checkbox"> Include subfolders (e.g. multi-disc albums)</label><button id="forgetFolderBtn" class="btn small" type="button">Forget saved folders</button></div><div class="status" id="nativeFolderStatus" role="status">Checking native folder access…</div><div class="actions-inline" style="margin:12px 0 5px"><label class="inline" style="margin:0"><input type="checkbox" id="autoExtract" checked> Extract likely mix/version suffixes from titles when importing</label></div>
+<div class="toolbar"><label class="inline"><input id="includeSubfolders" type="checkbox"> Include subfolders (e.g. multi-disc albums)</label><button id="forgetFolderBtn" class="btn small" type="button">Forget saved source folders</button></div><div class="status" id="nativeFolderStatus" role="status">Checking native folder access…</div><div class="actions-inline" style="margin:12px 0 5px"><label class="inline" style="margin:0"><input type="checkbox" id="autoExtract" checked> Extract likely mix/version suffixes from titles when importing</label></div>
 <p class="hint">Examples: <code>Hello (Fresh New Mix)</code> → title <code>Hello</code>, version <code>Fresh New Mix</code>. Titles such as <code>Sweet Dreams (Are Made of This)</code> are left alone. You can restore an extracted title at any time.</p>
 <div class="kpis"><div class="kpi"><b id="kFiles">0</b><span>TRACKS LOADED</span></div><div class="kpi"><b id="kSelected">0</b><span>SELECTED</span></div><div class="kpi"><b id="kTagged">0</b><span>MP3 TAGS FOUND</span></div><div class="kpi"><b id="kConflicts">0</b><span>NAME WARNINGS</span></div></div>
 <div id="loadStatus" role="status" class="status">The empty cutting room awaits its first record.</div>
@@ -128,38 +128,39 @@ main{max-width:1160px;padding:22px 17px 60px;margin:auto}header{display:flex;gap
 </div>
 <div><img id="coverPreview" class="cover-picture hide" alt="Selected album cover preview"><div id="coverPlaceholder" class="cover-empty">♫<span>Artwork preview</span></div><div id="coverDimensions" class="artwork-hint"></div></div>
 </div>
-<div class="notice">When you choose a cover, V0.5 replaces the <b>front-cover image</b> in selected MP3 copies, while preserving other supported picture types. Other audio formats remain rename-only. The image is not added as a separate track or ZIP entry. Unknown or unsafe metadata structures still stop export safely.</div>
+<div class="notice">When you choose a cover, Bona replaces the <b>front-cover image</b> in selected MP3 copies, while preserving other supported picture types. Other audio formats remain rename-only. The image is not added as a separate track or ZIP entry. Unknown or unsafe metadata structures still stop export safely.</div>
 </section>
 <section class="panel" aria-labelledby="outputHeading">
-<h2 id="outputHeading">7. Safe output</h2><p>Native LAB 0.3: preview output names and check metadata here. All file exports are disabled in this installation trial. The browser edition remains available for exporting copies.</p>
+<h2 id="outputHeading">7. Safe output</h2><p>Native LAB 0.4: check metadata and export copies from a native album folder into a separate local destination. ZIP and CSV downloads are still disabled.</p>
 <details class="extras" id="healthPanel" open><summary>🩺 Metadata health check · V0.6.2 LAB</summary>
 <p class="hint">Every tagged export checks all selected MP3s before creating output. Known legacy frames are converted on copies only; conflicting legacy year/genre values are archived in custom tags. Unknown or ambiguous structures remain blocked. This checks metadata, not audio playback.</p>
 <label class="inline"><input type="checkbox" id="optimiseExistingLarge"> Allow optimisation of oversized existing front covers (JPEG, max 1000 px, target 350 KiB)</label><p class="hint">Off by default. This may reduce image resolution and flatten transparency on exported copies only. You can also approve a replacement cover in Section 6. Other picture types are not automatically compressed.</p>
 <div class="toolbar"><button id="healthCheckBtn" class="btn mint" type="button">🔎 Check selected files</button><button id="healthCsvBtn" class="btn small" type="button" disabled>↓ Export health report CSV</button></div>
-<div class="status" id="healthStatus" role="status">No health check performed.</div><div id="healthRows" class="auto-table-wrap hide"><table class="auto-table"><thead><tr><th>Source file</th><th>Result</th><th>Diagnosis / planned action</th></tr></thead><tbody id="healthBody"></tbody></table></div><p class="hint">Report reflects the last scan and its settings. This trial diagnoses files only; repairs are not written.</p></details>
+<div class="status" id="healthStatus" role="status">No health check performed.</div><div id="healthRows" class="auto-table-wrap hide"><table class="auto-table"><thead><tr><th>Source file</th><th>Result</th><th>Diagnosis / planned action</th></tr></thead><tbody id="healthBody"></tbody></table></div><p class="hint">Report reflects the last scan and its settings. This report is a preview; repairs are written only into new output copies during direct export.</p></details>
 <div class="grid three" style="margin:12px 0 14px">
-<div class="field"><label for="zipName">ZIP filename (editable)</label><input id="zipName" aria-describedby="zipHint" placeholder="Artist - Album (Year).zip"><div class="hint" id="zipHint">Suggested from selected tracks. You can change it.</div></div>
+<div class="field" hidden style="display:none"><label for="zipName">ZIP filename (editable)</label><input id="zipName" aria-describedby="zipHint" placeholder="Artist - Album (Year).zip"><div class="hint" id="zipHint">Suggested from selected tracks. You can change it.</div></div>
 <div class="field"><label class="inline" for="writeTags" style="margin-top:10px"><input id="writeTags" type="checkbox" checked> Save edited ID3 tags inside MP3 copies</label><div class="hint">Other file types: rename only. Metadata is checked before writing.</div></div>
 <div class="field"><label class="inline" for="mixInTitle" style="margin-top:10px"><input id="mixInTitle" type="checkbox" checked> Include mix/version in MP3 title tag</label><div class="hint">Also retains the mix separately in a Bona Version tag.</div></div>
 </div>
-<div class="grid three" style="margin:8px 0 12px">
+<div class="grid three" style="display:none;margin:8px 0 12px">
 <div class="field"><label for="zipLimit">Maximum size of each ZIP</label><select id="zipLimit"><option value="220">220 MB • recommended for phones</option><option value="350">350 MB • larger batch</option><option value="600">600 MB • desktop preferred</option><option value="0">No app size cap • advanced / risky</option></select><div class="hint">A larger collection is split into numbered ZIP parts. One tap downloads each part. No-cap mode may exhaust browser memory; the ZIP32 format still has a 4 GiB ceiling.</div></div>
 </div>
 <div class="toolbar"><button id="suggestZipBtn" class="btn" type="button">↺ Suggested ZIP name</button></div>
 <div class="toolbar"><button id="zipBtn" class="btn primary" type="button" disabled>↓ Download renamed copies (ZIP)</button><button id="csvBtn" class="btn" type="button" disabled>↓ Export catalogue CSV</button></div>
-<details class="extras" id="folderExportPanel" style="margin-top:14px">
-<summary>📁 Direct folder export · V0.6</summary>
-<p class="hint">Choose a destination. Bona creates a <b>new, uniquely named subfolder</b> and writes finished copies directly into it, one track at a time. It never writes into the source folder itself or replaces an existing file. ZIP export above remains unchanged.</p>
+<details open class="extras" id="folderExportPanel" style="margin-top:14px">
+<summary>📁 Native direct folder export · 0.4</summary>
+<p class="hint">Choose a destination. Bona creates a <b>new, uniquely named subfolder</b> and writes finished copies directly into it, one track at a time. It never writes into the source folder itself or replaces an existing file. Choose a separate local output location, not the source or one of its subfolders.</p>
 <div class="field" style="margin-top:12px"><label for="folderName">Destination subfolder name (editable)</label><input id="folderName" maxlength="145" autocomplete="off" placeholder="Suggested album folder name"><div class="hint">Leave blank for the suggested name. If that name already exists, Bona adds (2), (3), etc. A new folder is always created.</div></div>
 <div class="toolbar"><button id="suggestFolderBtn" class="btn" type="button">↺ Suggested folder name</button></div>
-<div class="toolbar"><button id="folderExportBtn" class="btn mint" type="button" disabled>📂 Choose destination &amp; export copies</button><button id="folderStopBtn" class="btn small" type="button" disabled>■ Stop after current track</button></div>
-<div id="folderStatus" class="status" role="status" aria-live="polite">Checking whether this browser supports selecting and writing to folders…</div>
-<div class="hint">Requires a compatible browser, normally Chrome 132+ over HTTPS. On Android, select a writable destination such as Downloads or Music, then approve its permission request. If denied or unavailable, use ZIP export instead. Originals stay untouched.</div>
+<div class="toolbar"><button id="chooseDestinationBtn" class="btn primary" type="button">📁 Choose destination folder</button><button id="forgetDestinationBtn" class="btn small" type="button" disabled>Forget destination</button></div><div id="destinationStatus" class="status" role="status">Checking destination…</div>
+<div class="toolbar"><button id="folderExportBtn" class="btn mint" type="button" disabled>📂 Export verified copies</button><button id="folderStopBtn" class="btn small" type="button" disabled>■ Stop after current track</button></div>
+<div id="folderStatus" class="status" role="status" aria-live="polite">Choose a native source and a separate destination.</div>
+<div class="hint">Select a writable local subfolder, e.g. Music/Bona Output. Android may restrict storage roots. This first writing trial exports only tracks imported by native folder selection. Keep Bona open. Incomplete files retain a .tmp name; verified copies are read back and SHA-256 checked. Originals stay untouched.</div>
 </details>
-<div class="notice"><b>V0.6:</b> The ZIP contains renamed copies. For standard MP3s, ticked ID3 writing also updates track artist, album artist, title, album, year, track, disc, duration, plus Bona mix and notes. Existing artwork is retained unless you explicitly approve a new cover in section 6; selected JPEG/PNG artwork can then replace front-cover images in exported MP3 copies. Non-MP3 formats are renamed only. <b>Review the exported files before replacing originals.</b> Album Artist is saved as the standard MP3 TPE2 tag; the catalogue CSV retains the current 16-column format and does not yet include Album Artist. Direct Google Sheets import is not yet included. Large collections can now be exported in numbered ZIP parts, without discarding any selected tracks.</div>
-<div id="outStatus" class="status" role="status">File exports disabled in Native LAB 0.3.</div>
+<div class="notice"><b>Native export:</b> MP3 copies can receive revised ID3 metadata and approved artwork. Other supported audio formats are renamed only. Output is flat in a fresh subfolder, with duplicate names blocked. Review playback, tags and artwork before replacing originals. ZIP, catalogue CSV, diagnostics CSV and project backup export remain available in the browser edition only.</div>
+<div id="outStatus" class="status" role="status">Direct folder output is available below the metadata check. Other downloads are disabled.</div>
 </section>
-<div class="footer">Bona Engineering · Native LAB 0.3 · Read-only Android folder trial · No file exports enabled</div>
+<div class="footer">Bona Engineering · Native LAB 0.4 · Native folder copy trial · Originals never modified</div>
 </main>
 <script>
 (()=>{'use strict';
@@ -240,7 +241,7 @@ function renderCover(){
  $('coverModeStatus').classList.toggle('choice-status',coverApply&&!!selected);
 }
 function chooseArtwork(){const id=Number($('coverSelect').value);if(chosenCoverId!==id){chosenCoverId=id;coverApply=false}renderCover();queueAutosave()}
-function applyArtwork(){if(!activeArtwork())return;resetZipProgress();coverApply=true;renderCover();queueAutosave();msg('outStatus','Cover selected for MP3 copies. Original files and existing tags remain unchanged until you export and verify the new ZIP.')}
+function applyArtwork(){if(!activeArtwork())return;resetZipProgress();coverApply=true;renderCover();queueAutosave();msg('outStatus','Cover selected for MP3 copies. Original files and existing tags remain unchanged until you export and verify new copies.')}
 function keepArtwork(){resetZipProgress();coverApply=false;renderCover();queueAutosave();msg('outStatus','Existing embedded artwork will be kept. No new cover selected.');}
 function imageToCanvas(file){return new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);resolve(im)};im.onerror=()=>{URL.revokeObjectURL(u);reject(Error('This image could not be decoded. Choose a valid JPEG or PNG.'))};im.src=u})}
 function canvasBlob(canvas,quality){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Unable to optimise this cover image.')), 'image/jpeg',quality))}
@@ -403,7 +404,7 @@ function extractSelected(force){
 }
 function expandAll(open){items.forEach(x=>x.expanded=open);refreshAll()}
 function syncWarnings(){const seen=new Map();for(const x of items){x.problem='';if(!x.selected)continue;const n=displayName(x).toLocaleLowerCase();if(seen.has(n)){x.problem='Duplicate output filename';seen.get(n).problem='Duplicate output filename'}else seen.set(n,x);if(!x.virtual && x.file.size>200*1024*1024)x.problem='Large file: check size before future exports';}return items.filter(x=>x.selected&&x.problem).length}
-function refreshAll(){syncAutoNumberMode();if(!zipExportBusy)resetZipProgress();syncWarnings();autoZipName();$('kFiles').textContent=items.length;$('kSelected').textContent=items.filter(x=>x.selected).length;$('kTagged').textContent=items.filter(x=>x.tags).length;$('kConflicts').textContent=items.filter(x=>x.selected&&x.problem).length;const has=items.some(x=>x.selected),collision=items.some(x=>x.selected&&x.problem.includes('Duplicate'));$('zipBtn').disabled=!has||collision||items.some(x=>x.selected&&x.virtual);$('folderExportBtn').disabled=!has||collision||items.some(x=>x.selected&&(x.virtual||!x.file))||!supportsFolderExport()||folderExportBusy;$('csvBtn').disabled=!has;$('expandAll').disabled=!items.length;$('collapseAll').disabled=!items.length;$('extractLikely').disabled=!has;$('extractAllSuffixes').disabled=!has;$('suggestPlainVersions').disabled=!has;$('inspectTitleNumbers').disabled=!has;$('matchArtistsBtn').disabled=!has;$('clearAlbumBtn').disabled=!has;$('applyNotesBtn').disabled=!has;$('clearNotesBtn').disabled=!has;$('commonTagsBtn').disabled=!has||!items.some(x=>x.selected&&x.file&&/\.mp3$/i.test(x.original));$('selectAll').checked=items.length>0&&items.every(x=>x.selected);$('selectAll').indeterminate=items.some(x=>x.selected)&&items.some(x=>!x.selected);$('scanDurationBtn').disabled=!has||scanBusy;$('autoPreviewBtn').disabled=!has||zipExportBusy||folderExportBusy;$('autoUndoBtn').disabled=!assemblyUndoStack.length||zipExportBusy||folderExportBusy;render();renderNumberDiagnostics();queueAutosave();}
+function refreshAll(){syncAutoNumberMode();if(!zipExportBusy)resetZipProgress();syncWarnings();autoZipName();$('kFiles').textContent=items.length;$('kSelected').textContent=items.filter(x=>x.selected).length;$('kTagged').textContent=items.filter(x=>x.tags).length;$('kConflicts').textContent=items.filter(x=>x.selected&&x.problem).length;const has=items.some(x=>x.selected),collision=items.some(x=>x.selected&&x.problem.includes('Duplicate'));$('zipBtn').disabled=!has||collision||items.some(x=>x.selected&&x.virtual);updateExportAvailability();$('csvBtn').disabled=!has;$('expandAll').disabled=!items.length;$('collapseAll').disabled=!items.length;$('extractLikely').disabled=!has;$('extractAllSuffixes').disabled=!has;$('suggestPlainVersions').disabled=!has;$('inspectTitleNumbers').disabled=!has;$('matchArtistsBtn').disabled=!has;$('clearAlbumBtn').disabled=!has;$('applyNotesBtn').disabled=!has;$('clearNotesBtn').disabled=!has;$('commonTagsBtn').disabled=!has||!items.some(x=>x.selected&&x.file&&/\.mp3$/i.test(x.original));$('selectAll').checked=items.length>0&&items.every(x=>x.selected);$('selectAll').indeterminate=items.some(x=>x.selected)&&items.some(x=>!x.selected);$('scanDurationBtn').disabled=!has||scanBusy;$('autoPreviewBtn').disabled=!has||zipExportBusy||folderExportBusy;$('autoUndoBtn').disabled=!assemblyUndoStack.length||zipExportBusy||folderExportBusy;render();renderNumberDiagnostics();queueAutosave();}
 function render(){const root=$('records');root.replaceChildren();if(!items.length){const p=document.createElement('p');p.textContent='No tracks loaded yet. Choose a folder or try the sample album.';root.append(p);return}
  for(const x of items){const card=document.createElement('article');card.className='record'+(x.selected?' selected':'')+(x.problem?' warn':'');card.dataset.itemId=String(x.id);const head=document.createElement('div');head.className='recordhead';const ck=document.createElement('input');ck.type='checkbox';ck.checked=x.selected;ck.setAttribute('aria-label','Include '+x.original);ck.addEventListener('change',()=>{x.selected=ck.checked;invalidateAutoPlan();refreshAll()});head.append(ck);
  const info=document.createElement('div');info.className='recordname';const b=document.createElement('b');b.textContent=x.original;const small=document.createElement('small');small.textContent=x.needsReattach?'⚠ Original audio needs reselecting':(x.virtual?'Demonstration entry, no audio attached':(x.tags?'ID3 metadata read':'Using filename as starting point')+' · '+(x.ext||'').replace('.','').toUpperCase()+(x.duration?' · '+x.duration+(x.durationSource?' ('+x.durationSource+')':''):'') );info.append(b,small);head.append(info);const pill=document.createElement('span');pill.className='pill';pill.textContent=x.tags?'TAGS FOUND':'FILE NAME';head.append(pill);
@@ -462,7 +463,7 @@ function render(){const root=$('records');root.replaceChildren();if(!items.lengt
  }else wrap.append(lbl,inp);
  fields.append(wrap)}details.append(summary,fields);card.append(details);root.append(card)}
 }
-function refreshStatsWithoutRender(){if(!zipExportBusy)resetZipProgress();syncWarnings();autoZipName();$('kConflicts').textContent=items.filter(x=>x.selected&&x.problem).length;const collisions=items.some(x=>x.selected&&x.problem.includes('Duplicate'));$('zipBtn').disabled=collisions||items.filter(x=>x.selected).some(x=>x.virtual);const cards=[...$('records').children];items.forEach((x,i)=>{if(cards[i]&&cards[i].querySelector('.preview')){const p=cards[i].querySelector('.preview span');if(p)p.textContent=displayName(x);const old=cards[i].querySelector('.warning');if(old)old.remove();if(x.problem){const z=document.createElement('small');z.className='warning';z.style.color='var(--yellow)';z.textContent='⚠ '+x.problem;cards[i].querySelector('.preview').append(z)}cards[i].classList.toggle('warn',!!x.problem)}});queueAutosave()}
+function refreshStatsWithoutRender(){updateExportAvailability();if(!zipExportBusy)resetZipProgress();syncWarnings();autoZipName();$('kConflicts').textContent=items.filter(x=>x.selected&&x.problem).length;const collisions=items.some(x=>x.selected&&x.problem.includes('Duplicate'));$('zipBtn').disabled=collisions||items.filter(x=>x.selected).some(x=>x.virtual);const cards=[...$('records').children];items.forEach((x,i)=>{if(cards[i]&&cards[i].querySelector('.preview')){const p=cards[i].querySelector('.preview span');if(p)p.textContent=displayName(x);const old=cards[i].querySelector('.warning');if(old)old.remove();if(x.problem){const z=document.createElement('small');z.className='warning';z.style.color='var(--yellow)';z.textContent='⚠ '+x.problem;cards[i].querySelector('.preview').append(z)}cards[i].classList.toggle('warn',!!x.problem)}});queueAutosave()}
 function fallbackTitle(filename){const s=filename.replace(/\.[^.]+$/,'');return parseFilePrefix(s).title.replace(/\s+/g,' ').trim()||s}
 function textDecoder(bytes,enc){try{if(!bytes.length)return'';if(enc===3)return new TextDecoder('utf-8').decode(bytes).replace(/\u0000/g,'').trim();if(enc===0)return new TextDecoder('iso-8859-1').decode(bytes).replace(/\u0000/g,'').trim();if(enc===1){if(bytes[0]===255&&bytes[1]===254)return new TextDecoder('utf-16le').decode(bytes.slice(2)).replace(/\u0000/g,'').trim();if(bytes[0]===254&&bytes[1]===255){const arr=bytes.slice(2);for(let i=0;i+1<arr.length;i+=2)[arr[i],arr[i+1]]=[arr[i+1],arr[i]];return new TextDecoder('utf-16le').decode(arr).replace(/\u0000/g,'').trim()}return new TextDecoder('utf-16le').decode(bytes).replace(/\u0000/g,'').trim()}if(enc===2){const a=bytes.slice();for(let i=0;i+1<a.length;i+=2)[a[i],a[i+1]]=[a[i+1],a[i]];return new TextDecoder('utf-16le').decode(a).replace(/\u0000/g,'').trim()}}catch(_){ }return''}
 function be32(b,pos){return ((b[pos]*16777216)+(b[pos+1]<<16)+(b[pos+2]<<8)+b[pos+3])>>>0}
@@ -522,7 +523,7 @@ async function addFiles(list,sourcePaths){
  refreshAll();const remaining=items.filter(x=>x.needsReattach).length;
  msg('loadStatus',`Loaded/reconnected ${filtered.length} audio file(s)${reconnected?' • '+reconnected+' recovery match(es)':''}${remaining?' • '+remaining+' backed-up track(s) still need their files':''}${changed?' • '+changed+' source file(s) look changed or already loaded; changed files were skipped, so save a project backup and reload them carefully':''}${failures?' • '+failures+' tag read issue(s)':''}${extracted?' • '+extracted+' versions separated':''}${imagesAdded?' • '+imagesAdded+' image(s) found':''}. Original audio is untouched.`,changed?'warn':'');
 }
-function samples(){$('optimiseExistingLarge').checked=false;showHealthReport([]);resetAssemblyHistory();plainSuggestions.clear();numberTitleSuggestions.clear();items=[];seq=0;zipNameCustomized=false;folderNameCustomized=false;revokeArtworks();renderCover();const album='Give My Regards to Broad Street';for(const [no,title,version] of [[1,'No More Lonely Nights','Ballad'],[2,'Good Day Sunshine',''],[3,'Yesterday',''],[4,'Here, There and Everywhere',''],[5,'No More Lonely Nights','Special Dance Remix']]){items.push({id:++seq,file:null,original:String(no).padStart(2,'0')+' - '+title+'.mp3',sourceBase:title,ext:'.mp3',virtual:true,selected:true,tags:false,artist:'Paul McCartney',albumArtist:'Paul McCartney',title,version,album,year:'1984',track:String(no),disc:'1',duration:'',notes:'',commentAction:'keep'})}refreshAll();msg('loadStatus','Five sample tracks loaded. Test the edits and filename rules; sample entries cannot generate audio ZIPs.');}
+function samples(){$('optimiseExistingLarge').checked=false;showHealthReport([]);resetAssemblyHistory();plainSuggestions.clear();numberTitleSuggestions.clear();items=[];seq=0;zipNameCustomized=false;folderNameCustomized=false;revokeArtworks();renderCover();const album='Give My Regards to Broad Street';for(const [no,title,version] of [[1,'No More Lonely Nights','Ballad'],[2,'Good Day Sunshine',''],[3,'Yesterday',''],[4,'Here, There and Everywhere',''],[5,'No More Lonely Nights','Special Dance Remix']]){items.push({id:++seq,file:null,original:String(no).padStart(2,'0')+' - '+title+'.mp3',sourceBase:title,ext:'.mp3',virtual:true,selected:true,tags:false,artist:'Paul McCartney',albumArtist:'Paul McCartney',title,version,album,year:'1984',track:String(no),disc:'1',duration:'',notes:'',commentAction:'keep'})}refreshAll();msg('loadStatus','Five sample tracks loaded. Test the edits and filename rules; sample entries cannot generate audio copies.');}
 function currentSelected(){return items.filter(x=>x.selected)}
 function applyBulk(){const selected=currentSelected();if(!selected.length)return msg('loadStatus','Select at least one track.','warn');const fields={artist:$('bulkArtist').value.trim(),albumArtist:$('bulkAlbumArtist').value.trim(),album:$('bulkAlbum').value.trim(),year:$('bulkYear').value.trim(),disc:$('bulkDisc').value.trim()};if(fields.year&&!/^\d{4}$/.test(fields.year))return msg('loadStatus','Year must contain four digits.','warn');if(fields.disc&&(!/^\d+$/.test(fields.disc)||Number(fields.disc)<1))return msg('loadStatus','Disc number must be a positive whole number.','warn');if(fields.disc)resetAssemblyHistory();for(const x of selected)for(const [key,val] of Object.entries(fields))if(val)x[key]=val;refreshAll();msg('loadStatus','Applied album-wide details to '+selected.length+' selected tracks.');}
 // V0.5.2 album helpers. All metadata changes are in-memory until export.
@@ -688,7 +689,7 @@ function makePresetList(){const box=$('preset');box.replaceChildren();[...standa
 function usePreset(){const idx=Number($('preset').value);const p=[...standards,...presets][idx];if(p)$('pattern').value=p.pattern;refreshAll()}
 function savePreset(){const name=$('presetName').value.trim(),pattern=$('pattern').value.trim();if(!name||!pattern)return msg('loadStatus','Enter a name and a filename pattern to save a preset.','warn');if(!pattern.includes('{title}')&&!pattern.includes('{artist}'))return msg('loadStatus','Include at least {title} or {artist} in the pattern.','warn');const already=presets.findIndex(p=>p.name.toLowerCase()===name.toLowerCase());if(already>=0)presets[already]={name,pattern};else presets.push({name,pattern});try{localStorage.setItem(presetKey,JSON.stringify(presets))}catch(_){return msg('loadStatus','This app cannot persist presets. The pattern works for this session, but will not be remembered.','warn')}makePresetList();$('preset').value=String(standards.length+(already>=0?already:presets.length-1));$('pattern').value=pattern;msg('loadStatus','Saved custom protocol “'+name+'” in this app.');refreshAll()}
 function deletePreset(){const n=Number($('preset').value)-standards.length;if(n<0)return msg('loadStatus','Default protocols cannot be deleted.','warn');const p=presets[n];if(!p||!confirm('Delete saved protocol “'+p.name+'”?'))return;presets.splice(n,1);try{localStorage.setItem(presetKey,JSON.stringify(presets))}catch(_){}makePresetList();refreshAll();msg('loadStatus','Removed the custom protocol.');}
-function download(blob,name){throw Error("Native LAB 0.3: file downloads are not enabled.");}
+function download(blob,name){throw Error("Native LAB 0.4: file downloads are not enabled.");}
 function csvEscape(s){const str=String(s??'');return /[",\r\n]/.test(str)?'"'+str.replace(/"/g,'""')+'"':str}
 function exportCSV(){const chosen=currentSelected();if(!chosen.length)return;const lines=[cols.map(csvEscape).join(',')];for(const x of chosen){const tr=optionalNumber(x.track),di=optionalNumber(x.disc);const data=['','',x.artist,x.title,x.version,x.year,'Albums',x.ext.slice(1),x.album,x.duration,x.notes,displayName(x),'custom',tr?tr.padStart(2,'0'):'',di?di.padStart(2,'0'):'',$('pattern').value];lines.push(data.map(csvEscape).join(','))}download(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),'Bona_Batch_Catalogue_Manifest.csv');msg('outStatus','Exported metadata CSV for '+chosen.length+' track(s). It is NOT automatically imported into Google Sheets. Entry IDs and dates intentionally remain blank.');}
 // === MP3 ID3 writer. Intentionally offline and non-destructive. ===
@@ -973,7 +974,7 @@ const sourcePickerId='bona-revf-source',destinationPickerId='bona-revf-destinati
 // Native folder import is strictly read-only. Audio uses lazy, bounded range reads.
 function nativeFolder(){return window.Capacitor?.Plugins?.BonaFolder||null}
 function supportsDirectoryPicker(){return false} // never enable the old browser write route
-function supportsFolderExport(){return false}
+function supportsFolderExport(){return !!nativeFolder()}
 let folderImportBusy=false;
 const NATIVE_CHUNK=512*1024,NATIVE_MAX_RANGE=33*1024*1024;
 class NativeAudioFile {
@@ -1030,7 +1031,7 @@ async function importAlbumFolder(reopen=false){
 }
 async function forgetNativeFolder(){
  if(folderImportBusy||healthBusy||scanBusy)return;
- if(!confirm('Forget all saved folder permissions? Native audio connections in the workshop will be disconnected and current artwork selections cleared. Track edits remain, and music files will not be changed.'))return;
+ if(!confirm('Forget all saved source folder permissions? Destination access remains separate. Native audio connections in the workshop will be disconnected and current artwork selections cleared. Track edits remain, and music files will not be changed.'))return;
  const p=nativeFolder();if(!p)return;
  folderImportBusy=true;folderExportLock(true);$('folderStopBtn').disabled=true;
  try{const r=await p.forget();for(const x of items){if(x.file?.nativeId){x.file=null;x.virtual=true;x.needsReattach=true;}}
@@ -1038,13 +1039,7 @@ async function forgetNativeFolder(){
  }catch(e){msg('loadStatus','Could not forget folder access: '+(e.message||String(e)),'warn');}
  finally{folderImportBusy=false;folderExportLock(false);await updateNativeFolderStatus();}
 }
-function folderHint(){
- return "Native LAB 0.3: folder export is disabled. Use the browser edition for exporting music.";
- /* Native folder integration is planned for a later build. */
- if(!window.isSecureContext)return 'Direct folder export needs HTTPS. Upload this LAB page to GitHub Pages to test it; local HTML can still use ZIP export.';
- if(typeof window.showDirectoryPicker!=='function')return 'This browser cannot open a writable destination folder. Please use the proven ZIP exporter instead.';
- return 'Ready to choose a destination. Bona creates a separate new folder and never changes source files.';
-}
+function folderHint(){return 'Choose a native source folder and a separate local destination. All output is written into a fresh subfolder.';}
 function folderExportLock(on){
  // Keep the editing form still while files are written, without blocking Stop.
  const els=[...document.querySelectorAll('main button,main input,main select,main textarea')].filter(el=>el.id!=='folderStopBtn');
@@ -1064,101 +1059,97 @@ function finalFolderName(){
  if(name.length>145||encoder.encode(name).length>230)throw Error('The destination folder name is too long. Please shorten it.');
  return name;
 }
-async function makeFreshOutputFolder(parent,base){
- // Create only a folder that did NOT already exist. Never reuse an earlier result folder.
- for(let n=1;n<=100;n++){
-  const name=n===1?base:base+' ('+n+')';
-  try {await parent.getDirectoryHandle(name,{create:false});continue;}
-  catch(e){if(e?.name==='TypeMismatchError')continue;if(e?.name!=='NotFoundError')throw e;}
-  const child=await parent.getDirectoryHandle(name,{create:true});
-  // A safety check against accidentally picking up another process's preexisting folder.
-  for await(const _ of child.values())throw Error('The proposed output folder was not empty. No tracks have been written. Choose a different destination.');
-  return {child,name};
- }
- throw Error('Could not create a unique new output folder. Try a different destination.');
+let destinationAvailable=false;
+async function updateDestinationStatus(){
+ const p=nativeFolder();destinationAvailable=false;
+ $('chooseDestinationBtn').disabled=!p;$('forgetDestinationBtn').disabled=true;
+ if(p)try{const r=await p.destinationStatus();destinationAvailable=!!r.available;$('forgetDestinationBtn').disabled=!destinationAvailable;msg('destinationStatus',destinationAvailable?'Remembered destination: '+r.name+' • read/write for new copies only.':'No saved destination. Choose a separate local folder.');}
+ catch(e){msg('destinationStatus','Destination check failed: '+(e.message||String(e)),'warn');}
+ updateExportAvailability();
 }
-function folderErrorExplanation(e){
- const name=e?.name||'',raw=e?.message||String(e);
- if(name==='AbortError')return 'No folder selected, or the folder picker was cancelled. Nothing was written.';
- if(/NotAllowedError|SecurityError|permission|denied|readwrite|read.only/i.test(name+' '+raw))return 'Folder writing was not permitted by Android or Chrome. Choose a normal writable folder and approve access, or use ZIP export.';
- if(/not be read|not readable|not found|notreadableerror|modified since|acquired|no longer/i.test(raw))return 'One of the original music files could not be read. It may have been moved, modified or deleted. Reload the originals and try again.';
- if(/QuotaExceededError|quota|space|storage/i.test(name+' '+raw))return 'Insufficient storage space to finish this folder export. Check available space and use ZIP export if needed.';
- return raw;
+function updateExportAvailability(){
+ const selected=currentSelected();const names=new Set();let collision=false;
+ for(const x of selected){const n=displayName(x).toLocaleLowerCase();if(names.has(n))collision=true;names.add(n);}
+ $('folderExportBtn').disabled=!nativeFolder()||!destinationAvailable||!selected.length||collision||selected.some(x=>x.virtual||!x.file?.nativeId||!x.file.size)||folderExportBusy||folderImportBusy||healthBusy||scanBusy;
+}
+async function changeDestination(forget=false){
+ if(folderImportBusy||folderExportBusy||healthBusy||scanBusy)return;
+ const p=nativeFolder();if(!p)return;
+ if(forget&&!confirm('Forget saved destination access? Existing output copies are not removed.'))return;
+ folderImportBusy=true;folderExportLock(true);$('folderStopBtn').disabled=true;
+ try{if(forget)await p.forgetDestination();else {const r=await p.chooseDestination();if(r.cancelled)msg('folderStatus','Destination selection cancelled. Nothing was written.');else msg('folderStatus','Destination selected. Review filenames, then export.');}}
+ catch(e){msg('folderStatus',e.message||String(e),'warn');}
+ finally{folderImportBusy=false;folderExportLock(false);await updateDestinationStatus();}
+}
+async function appendNativeBytes(plugin,bytes){
+ for(let i=0;i<bytes.length;i+=NATIVE_CHUNK){
+  const chunk=bytes.subarray(i,Math.min(bytes.length,i+NATIVE_CHUNK));let raw='';
+  for(let j=0;j<chunk.length;j+=8192)raw+=String.fromCharCode(...chunk.subarray(j,j+8192));
+  await plugin.appendChunk({data:btoa(raw)});
+ }
+}
+// Exactly the existing header engine plus the same ID3v1 comment adjustment;
+// the audio payload is streamed natively instead of materialised as a full MP3.
+async function nativeCopyPlan(item,doTags,withMix,cover,optimise){
+ let header=new Uint8Array(0),tail=new Uint8Array(0),start=0,end=item.file.size;
+ if(doTags&&item.ext==='.mp3'){
+  const tag=await prepareTagForWrite(await readTagFile(item.file),cover,optimise);
+  header=buildUpdatedMP3Header(tag,item,withMix,cover);start=tag.oldEnd;
+  const action=item.commentAction;
+  if((action==='replace'||action==='clear')&&end-start>=128){
+   const v1=new Uint8Array(await item.file.slice(end-128,end).arrayBuffer());
+   if(String.fromCharCode(...v1.subarray(0,3))==='TAG'){
+    const maximum=v1[125]===0&&v1[126]>0?28:30;v1.fill(0,97,97+maximum);
+    if(action==='replace'){const note=fmt(item.notes);for(let i=0;i<Math.min(note.length,maximum);i++){const cp=note.charCodeAt(i);v1[97+i]=cp>255||cp===0?63:cp;}}
+    tail=v1;end-=128;
+   }
+  }
+ }
+ if(end<start)throw Error('Invalid audio boundary.');
+ return {header,tail,start,length:end-start,expected:header.length+end-start+tail.length};
 }
 async function exportDirectFolder(){
- return msg("folderStatus","Native LAB 0.3: direct folder export is disabled.","warn");
- if(folderExportBusy||zipExportBusy||healthBusy)return;
- const originalSelection=currentSelected();if(!originalSelection.length)return msg('folderStatus','Select some real music files first.','warn');
- if(originalSelection.some(x=>x.virtual||!x.file))return msg('folderStatus','Sample or recovered entries have no connected audio. Re-select the original files before exporting.','warn');
- if(originalSelection.some(x=>!x.file.size))return msg('folderStatus','An empty (zero-byte) music file is selected. Remove it or select a valid original before exporting. Nothing was written.','warn');
- if(syncWarnings()&&originalSelection.some(x=>x.problem.includes('Duplicate')))return msg('folderStatus','Two selected tracks would have the same output filename. Resolve the duplicates before exporting.','warn');
- try{validateBeforeZip(originalSelection)}catch(e){return msg('folderStatus',e.message,'warn')}
- if(!supportsFolderExport())return msg('folderStatus',folderHint(),'warn');
+ if(folderExportBusy||zipExportBusy||healthBusy||scanBusy||folderImportBusy)return;
+ const plugin=nativeFolder(),selection=currentSelected();if(!plugin||!destinationAvailable)return msg('folderStatus','Choose a separate local destination first.','warn');
+ if(!selection.length||selection.some(x=>x.virtual||!x.file?.nativeId||!x.file.size))return msg('folderStatus','Import real local files with Choose album folder or Reopen last source before exporting.','warn');
  const doTags=$('writeTags').checked,withMix=$('mixInTitle').checked,addCover=coverApply,optimise=$('optimiseExistingLarge').checked;
- if(!doTags&&originalSelection.some(x=>x.ext==='.mp3'&&['replace','clear'].includes(x.commentAction)))return msg('folderStatus','Comment changes are selected but MP3 ID3 writing is off. Turn it on to export those changes.','warn');
- if(addCover&&!doTags)return msg('folderStatus','Cover art needs ID3 writing. Tick “Save edited ID3 tags” or choose “Keep existing artwork”.','warn');
- if(addCover&&!originalSelection.some(x=>x.ext==='.mp3'))return msg('folderStatus','A chosen cover can currently be embedded only in MP3 copies.','warn');
- // Snapshot all metadata and intended names BEFORE opening the picker.
- let requestedFolder;try{requestedFolder=finalFolderName()}catch(e){return msg('folderStatus',e.message,'warn')}
- const targets=originalSelection.map(x=>({item:{...x},name:displayName(x)}));
- let parent;
- try{
-  // MUST be invoked directly from the user button gesture, before any await.
-  parent=await window.showDirectoryPicker({mode:'readwrite',id:destinationPickerId});
- }catch(e){return msg('folderStatus',folderErrorExplanation(e),'warn')}
+ if(!doTags&&selection.some(x=>x.ext==='.mp3'&&['replace','clear'].includes(x.commentAction)))return msg('folderStatus','Comment changes need MP3 tag writing. Enable it first.','warn');
+ if(addCover&&(!doTags||!selection.some(x=>x.ext==='.mp3')))return msg('folderStatus','An approved cover needs at least one MP3 and enabled ID3 writing.','warn');
+ let requestedFolder;try{validateBeforeZip(selection);requestedFolder=finalFolderName();}catch(e){return msg('folderStatus',e.message,'warn');}
+ const targets=selection.map(x=>({item:{...x},name:displayName(x)}));
+ const names=new Set();for(const t of targets){const n=t.name.toLocaleLowerCase();if(names.has(n))return msg('folderStatus','Resolve duplicate output filenames before exporting.','warn');names.add(n);}
+ if(!confirm(`Export ${targets.length} new copy/copies into a fresh subfolder of the remembered destination? Originals will not be modified. Keep Bona open during writing.`))return;
  folderExportBusy=true;folderStopRequested=false;folderExportLock(true);
- let count=0,tagged=0,renameOnly=0,outputName='',currentName='',completed=false;
+ let outputName='',count=0,tagged=0,renameOnly=0,batchStarted=false;
  try{
-  msg('folderStatus','Destination selected. Preparing a fresh folder and checking the chosen artwork…');
+  msg('folderStatus','Checking all selected audio before creating output…');
   const cover=addCover?await prepareCover():null;
-  if(doTags){const counts=await healthPreflight(targets.map(t=>t.item),withMix,cover,optimise,true,()=>folderStopRequested);if(counts.blocked)throw Error('Metadata health check blocked '+counts.blocked+' track(s). See the health report above. No output folder was created.');}
-  if(folderStopRequested)throw Error('Export cancelled before writing.');
-  const folder=await makeFreshOutputFolder(parent,requestedFolder);const out=folder.child;outputName=folder.name;
-  for(let i=0;i<targets.length;i++){
+  if(addCover&&!cover)throw Error('The approved cover is no longer available.');
+  const counts=await healthPreflight(targets.map(t=>t.item),withMix,cover,optimise,doTags,()=>folderStopRequested);
+  if(counts.blocked)throw Error('Metadata preflight blocked '+counts.blocked+' track(s). See the health report. Nothing written.');
+  if(folderStopRequested)throw Error('Stopped before output was created.');
+  const folder=await plugin.beginBatch({name:requestedFolder,tracks:targets.map(t=>({id:t.item.file.nativeId,name:t.name}))});batchStarted=true;outputName=folder.name;
+  for(const {item,name} of targets){
    if(folderStopRequested)break;
-   const {item,name}=targets[i];currentName=name;
-   msg('folderStatus',`Writing ${i+1}/${targets.length}: ${short(name)}\nDestination: ${outputName}\nCompleted: ${count}/${targets.length} • Original files untouched.`);
-   // Yield so progress can paint and the Stop control can be used.
+   msg('folderStatus',`Writing and verifying ${count+1}/${targets.length}: ${short(name)}\nDestination: ${outputName}\nCompleted: ${count}/${targets.length}. Keep Bona open.`);
    await new Promise(r=>setTimeout(r,0));
-   let payload,expectedSize;
-   if(doTags&&item.ext==='.mp3'){
-    const raw=new Uint8Array(await item.file.arrayBuffer());
-    if(raw.length===0)throw Error('The original MP3 is empty: '+item.original);
-    try{payload=await getUpdatedMP3Bytes(raw,item,withMix,cover,optimise)}catch(e){throw Error('Cannot safely tag '+item.original+': '+(e?.message||String(e)))}
-    expectedSize=payload.byteLength;tagged++;
-   }else{
-    payload=item.file;expectedSize=item.file.size;renameOnly++;
-   }
-   if(!expectedSize)throw Error('The source file appears empty: '+item.original);
-   // All names are written only in our *new empty child folder*.
-   let handle=null,stream=null;
-   try{
-    try{await out.getFileHandle(name,{create:false});throw Error('An output file already exists: '+name+'. No existing file was overwritten.');}catch(e){if(e?.name!=='NotFoundError')throw e;}
-    handle=await out.getFileHandle(name,{create:true});
-    stream=await handle.createWritable();
-    await stream.write(payload);
-    await stream.close();stream=null;
-    const written=await handle.getFile();
-    if(written.size!==expectedSize||written.size===0)throw Error('Written file size verification failed for '+name);
-   }catch(e){
-    try{if(stream)await stream.abort()}catch(_){}
-    // Only remove the newly-created incomplete output in the new Bona subfolder.
-    try{if(handle)await out.removeEntry(name)}catch(_){}
-    throw e;
-   }
-   count++;
+   const plan=await nativeCopyPlan(item,doTags,withMix,cover,optimise);
+   await plugin.beginTrack({id:item.file.nativeId,expected:String(plan.expected)});
+   await appendNativeBytes(plugin,plan.header);
+   await plugin.copyRange({offset:String(plan.start),length:String(plan.length)});
+   await appendNativeBytes(plugin,plan.tail);
+   const result=await plugin.finishTrack();
+   if(!result.verified||result.size!==plan.expected)throw Error('Native copy verification failed.');
+   count++;if(doTags&&item.ext==='.mp3')tagged++;else renameOnly++;
   }
-  completed=count===targets.length;
-  if(completed)msg('folderStatus',`FOLDER EXPORT FINISHED ✓\n${count} of ${targets.length} tracks saved in “${outputName}”.\nMP3 copies retagged: ${tagged}. Rename-only copies: ${renameOnly}.\nBona verified every written file's size. Please play a few tracks and check metadata before deleting any originals.`);
-  else msg('folderStatus',`Export stopped as requested after ${count} of ${targets.length} tracks.\nPartial copies are in “${outputName}”. Nothing was deleted. Inspect that folder before restarting. ZIP export is still available.`,'warn');
- }catch(e){
-  const extra=outputName?`\n${count} completed track(s) remain in “${outputName}”. Inspect or remove those output COPIES before retrying.`:'\nNo tracks were written.';
-  msg('folderStatus','Folder export stopped safely: '+folderErrorExplanation(e)+extra+'\nThe original music files were not modified. You can still use ZIP export.','error');
- }finally{folderExportBusy=false;folderStopRequested=false;folderExportLock(false);$('healthCsvBtn').disabled=!healthReport.length;}
+  if(count===targets.length)msg('folderStatus',`FOLDER EXPORT FINISHED ✓\n${count}/${targets.length} verified copies in “${outputName}”.\nMP3s retagged: ${tagged} • Rename only: ${renameOnly}.\nEvery output was read back and SHA-256 checked. Play and inspect the copies before replacing any original.`);
+  else msg('folderStatus',`Stopped after ${count}/${targets.length} tracks. Verified copies remain in “${outputName}”. No originals changed. Start again to create a new folder.`,'warn');
+ }catch(e){msg('folderStatus','Export stopped: '+(e.message||String(e))+(outputName?`\n${count} verified copy/copies remain in “${outputName}”. A Bona-partial-….tmp file may remain after a failed write. Inspect the output; never treat it as a finished track.`:'\nNo completed copies reported. Check the destination if a folder was created.')+'\nOriginals are never written.','error');}
+ finally{if(batchStarted)try{await plugin.endBatch();}catch(e){$('folderStatus').textContent+='\nCould not close export session. Restart Bona before retrying.';}folderExportBusy=false;folderStopRequested=false;folderExportLock(false);await updateDestinationStatus();}
 }
 
 async function exportZIP(){
- return msg("outStatus","Native LAB 0.3: ZIP export is disabled.","warn");
+ return msg("outStatus","Native LAB 0.4: ZIP export is disabled.","warn");
  const chosen=currentSelected();if(!chosen.length||zipExportBusy||folderExportBusy||healthBusy)return;
  if(chosen.some(x=>x.virtual))return msg('outStatus','Sample entries do not contain audio. Choose actual files to export renamed copies.','warn');
  if(syncWarnings()&&chosen.some(x=>x.problem.includes('Duplicate')))return msg('outStatus','Resolve duplicate output filenames before exporting.','warn');
@@ -1232,7 +1223,7 @@ function recoverySnapshot(){
  });
  const formIds=['folderName','autoStart','autoStep','autoDisc','autoMode','pattern','zipName','zipLimit','autoExtract','writeTags','mixInTitle','coverOptimise','bulkArtist','bulkAlbumArtist','bulkAlbum','bulkYear','bulkDisc','bulkNotes','smartCaps'];
  const form={};for(const id of formIds){const e=$(id);form[id]=e.type==='checkbox'?e.checked:e.value}
- return {app:'Bona Batch Music Editor',schema:1,createdAt:new Date().toISOString(),sourceVersion:'native-lab-0.3',form,zipNameCustomized,folderNameCustomized,tracks,cover:{fileName:activeArtwork()?.file?.name||'',apply:coverApply},note:'No audio files or artwork bytes included. Re-select the originals after restoration.'};
+ return {app:'Bona Batch Music Editor',schema:1,createdAt:new Date().toISOString(),sourceVersion:'native-lab-0.4',form,zipNameCustomized,folderNameCustomized,tracks,cover:{fileName:activeArtwork()?.file?.name||'',apply:coverApply},note:'No audio files or artwork bytes included. Re-select the originals after restoration.'};
 }
 function queueAutosave(){
  if(!allowAutosave)return;
@@ -1287,7 +1278,7 @@ function applyRecoveredProject(data,where){
  coverApply=false;renderCover();
  const needed=items.filter(x=>x.needsReattach).length;
  msg('rescueStatus',`Recovered ${items.length} track edit(s) from ${where}. ${needed} audio file(s) need reselecting. Use “Choose album folder” or “Choose audio files”, then verify matches. Any chosen cover must be reselected and approved.`,needed?'warn':'');
- msg('loadStatus',`Project restored. ${needed} audio file(s) need reselecting before ZIP export. We will only reconnect files whose names, sizes and modification times match the backup.`,needed?'warn':'');
+ msg('loadStatus',`Project restored. ${needed} audio file(s) need reselecting before direct export. We will only reconnect files whose names, sizes and modification times match the backup.`,needed?'warn':'');
  writeBrowserAutosave();
 }
 async function restoreProjectFile(file){
@@ -1454,6 +1445,7 @@ async function scanDurations(){
 }
 
 $('coverPickBtn').addEventListener('click',()=>$('coverFileInput').click());$('coverFileInput').addEventListener('change',e=>{const n=receiveArtwork(e.target.files);if(n)msg('loadStatus','Added '+n+' cover image(s). Select one and press Use selected cover when ready.');e.target.value=''});$('coverSelect').addEventListener('change',chooseArtwork);$('coverUseBtn').addEventListener('click',applyArtwork);$('coverKeepBtn').addEventListener('click',keepArtwork);$('folderBtn').addEventListener('click',()=>importAlbumFolder(false));$('reopenFolderBtn').addEventListener('click',()=>importAlbumFolder(true));$('forgetFolderBtn').addEventListener('click',forgetNativeFolder);$('classicFolderBtn').classList.toggle('hide',!supportsDirectoryPicker());$('classicFolderBtn').addEventListener('click',openClassicFolder);$('filesBtn').addEventListener('click',()=>$('filesInput').click());$('folderInput').addEventListener('change',async e=>{await addFiles(e.target.files);e.target.value=''});$('filesInput').addEventListener('change',async e=>{await addFiles(e.target.files);e.target.value=''});$('demoBtn').addEventListener('click',samples);$('emptyBtn').addEventListener('click',()=>{if(items.length&&!confirm('Clear the current unsaved workspace? Original files will not be affected.'))return;plainSuggestions.clear();numberTitleSuggestions.clear();resetAssemblyHistory();items=[];$('optimiseExistingLarge').checked=false;showHealthReport([]);zipNameCustomized=false;folderNameCustomized=false;revokeArtworks();renderCover();refreshAll();try{localStorage.removeItem(recoveryKey)}catch(_){}$('restoreAutosaveBtn').disabled=true;msg('loadStatus','Workspace cleared. Original files remain untouched.')});$('bulkBtn').addEventListener('click',applyBulk);$('matchArtistsBtn').addEventListener('click',matchingArtists);$('clearAlbumBtn').addEventListener('click',clearSelectedAlbumFields);$('commonTagsBtn').addEventListener('click',findCommonTags);$('clearBulkBoxesBtn').addEventListener('click',clearBulkEntryBoxes);$('applyNotesBtn').addEventListener('click',applyAlbumComments);$('clearNotesBtn').addEventListener('click',clearAlbumComments);$('suggestPlainVersions').addEventListener('click',findPlainVersions);$('inspectTitleNumbers').addEventListener('click',inspectTitleNumbers);$('expandAll').addEventListener('click',()=>expandAll(true));$('collapseAll').addEventListener('click',()=>expandAll(false));$('extractLikely').addEventListener('click',()=>extractSelected(false));$('extractAllSuffixes').addEventListener('click',()=>extractSelected(true));$('seqBtn').addEventListener('click',numbering);$('autoPreviewBtn').addEventListener('click',previewAutoNumber);$('autoApplyBtn').addEventListener('click',applyAutoNumber);$('autoUndoBtn').addEventListener('click',undoAssembly);for(const id of ['autoStart','autoStep','autoDisc','autoMode'])$(id).addEventListener('input',()=>{syncAutoNumberMode();invalidateAutoPlan();queueAutosave()});$('selectAll').addEventListener('change',e=>{items.forEach(x=>x.selected=e.target.checked);invalidateAutoPlan();refreshAll()});$('preset').addEventListener('change',usePreset);$('pattern').addEventListener('input',refreshStatsWithoutRender);$('savePreset').addEventListener('click',savePreset);$('deletePreset').addEventListener('click',deletePreset);$('csvBtn').addEventListener('click',exportCSV);$('zipBtn').addEventListener('click',exportZIP);$('folderExportBtn').addEventListener('click',exportDirectFolder);$('folderStopBtn').addEventListener('click',()=>{if(folderExportBusy){folderStopRequested=true;msg('folderStatus','Stop requested. Bona will finish the current track and leave completed copies in the new output folder. Original files are safe.','warn')}});$('zipName').addEventListener('input',()=>{zipNameCustomized=true;resetZipProgress()});$('suggestZipBtn').addEventListener('click',()=>{zipNameCustomized=false;autoZipName()});$('scanDurationBtn').addEventListener('click',scanDurations);for(const id of ['writeTags','mixInTitle','zipLimit','coverOptimise'])$(id).addEventListener('change',resetZipProgress);
+$('chooseDestinationBtn').addEventListener('click',()=>changeDestination(false));$('forgetDestinationBtn').addEventListener('click',()=>changeDestination(true));
 $('folderName').addEventListener('input',()=>{folderNameCustomized=true;queueAutosave()});
 $('suggestFolderBtn').addEventListener('click',()=>{folderNameCustomized=false;autoZipName();queueAutosave()});
 $('numberDiagnosticsCSV').addEventListener('click',exportNumberDiagnostics);
@@ -1467,6 +1459,6 @@ for(const id of ['pattern','zipName','autoExtract','writeTags','mixInTitle','zip
 for(const id of ['pattern','zipName','bulkArtist','bulkAlbumArtist','bulkAlbum','bulkYear','bulkDisc','bulkNotes'])$(id).addEventListener('input',queueAutosave);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')writeBrowserAutosave()});
 window.addEventListener('pagehide',writeBrowserAutosave);
-wireBulkCaps();readPresets();renderCover();refreshAll();allowAutosave=true;checkAutosave();updateNativeFolderStatus();msg('folderStatus',folderHint(),supportsFolderExport()?'':'warn');
+wireBulkCaps();readPresets();renderCover();refreshAll();allowAutosave=true;checkAutosave();updateNativeFolderStatus();updateDestinationStatus();msg('folderStatus',folderHint(),supportsFolderExport()?'':'warn');
 })();
 </script></body></html>
